@@ -2,7 +2,7 @@
 const cheminPage = (chemin) => (chemin.endsWith('/') ? `${chemin}index.html` : chemin);
 let lienPage;
 
-// Sur l’accueil, « Conditions », « Mentions » et « À propos » mènent à une section :
+// Sur l’accueil, « Conditions », « Mentions », « Contact » et « À propos » mènent à une section :
 // le lien de cette section devient l’élément actif (aria-current="location").
 function marquerSection(menu) {
   const liens = [...menu.querySelectorAll('a[href]')];
