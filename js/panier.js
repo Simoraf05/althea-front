@@ -73,6 +73,7 @@ export function changerQuantite(id, quantite) {
 }
 
 export const compterArticles = () => panier.reduce((somme, ligne) => somme + ligne.quantite, 0);
+// Le calcul en centimes évite les erreurs d’arrondi.
 export const calculerTotal = () => panier.reduce((somme, { id, quantite }) =>
   somme + Math.round(trouverProduit(id).prix * 100) * quantite, 0) / 100;
 

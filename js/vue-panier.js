@@ -48,7 +48,7 @@ export function afficherPanier() {
   }
 }
 
-export function initialiserPanier() {
+export function initialiserPagePanier() {
   const liste = document.querySelector('#lignes-panier');
   if (!liste) return;
   const message = document.querySelector('#message-panier');

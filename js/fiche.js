@@ -14,6 +14,7 @@ export function initialiserFiche() {
   const message = form.querySelector('.message-achat');
   form.noValidate = true;
   if (!produit) {
+    fiche.dataset.id = '';
     fiche.querySelector('h1').textContent = 'Produit introuvable';
     champ.disabled = true;
     bouton.disabled = true;

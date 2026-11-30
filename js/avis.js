@@ -1,8 +1,16 @@
+import { trouverProduit } from './produits.js';
+
 export async function chargerAvis() {
   const liste = document.querySelector('#liste-avis');
   if (!liste) return;
   const etat = document.querySelector('#etat-avis');
   const id = document.querySelector('.fiche').dataset.id;
+  if (!trouverProduit(id)) {
+    liste.replaceChildren();
+    etat.textContent = '';
+    liste.closest('.avis').hidden = true;
+    return;
+  }
   try {
     const reponse = await fetch('data/avis.json');
     if (!reponse.ok) throw new Error(`HTTP ${reponse.status}`);

@@ -2,7 +2,6 @@
 <html lang="fr">
   <head>
     <meta charset="utf-8">
-
     <meta http-equiv="Content-Security-Policy" content="default-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
     <meta name="referrer" content="strict-origin-when-cross-origin">
     <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -15,20 +14,16 @@
     <script type="module" src="js/main.js"></script>
   </head>
   <body>
-
     <a class="evitement" href="#contenu">Aller au contenu</a>
-
     <header class="entete">
       <a class="logo" href="index.html"><img src="img/logo.svg" alt="Althea Systems, accueil" width="240" height="60"></a>
       <a class="panier" href="panier.html" aria-current="page">Panier <span class="visually-hidden compteur-texte">(0 article)</span></a>
-
       <button class="menu-bouton" type="button" aria-expanded="true" aria-controls="menu-principal"><span aria-hidden="true">☰</span> Menu</button>
       <form class="recherche" role="search" action="recherche.html" method="get">
         <label class="visually-hidden" for="q">Rechercher un produit</label>
         <input id="q" name="q" type="search" placeholder="Quel matériel cherchez-vous ?">
         <button type="submit">Rechercher</button>
       </form>
-
       <nav id="menu-principal" class="menu" aria-label="Menu principal">
         <ul class="liste-reset">
           <li>
@@ -67,7 +62,6 @@
         </p>
       </nav>
     </header>
-
     <main id="contenu" tabindex="-1">
       <div class="intro">
         <h1 id="titre-panier" tabindex="-1">Mon panier</h1>
@@ -78,7 +72,6 @@
       <p class="total-panier" aria-live="polite">Total TTC : <strong id="total">0,00 €</strong></p>
       <p><a href="categorie.html">Continuer les achats</a></p>
     </main>
-
     <footer class="pied">
       <nav aria-label="Informations légales">
         <h2>Informations</h2>

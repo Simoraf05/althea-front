@@ -2,7 +2,6 @@
 <html lang="fr">
   <head>
     <meta charset="utf-8">
-
     <meta http-equiv="Content-Security-Policy" content="default-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
     <meta name="referrer" content="strict-origin-when-cross-origin">
     <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -15,20 +14,16 @@
     <script type="module" src="js/main.js"></script>
   </head>
   <body>
-
     <a class="evitement" href="#contenu">Aller au contenu</a>
-
     <header class="entete">
       <a class="logo" href="index.html"><img src="img/logo.svg" alt="Althea Systems, accueil" width="240" height="60"></a>
       <a class="panier" href="panier.html">Panier <span class="visually-hidden compteur-texte">(0 article)</span></a>
-
       <button class="menu-bouton" type="button" aria-expanded="true" aria-controls="menu-principal"><span aria-hidden="true">☰</span> Menu</button>
       <form class="recherche" role="search" action="recherche.html" method="get">
         <label class="visually-hidden" for="q">Rechercher un produit</label>
         <input id="q" name="q" type="search" placeholder="Quel matériel cherchez-vous ?">
         <button type="submit">Rechercher</button>
       </form>
-
       <nav id="menu-principal" class="menu" aria-label="Menu principal">
         <ul class="liste-reset">
           <li>
@@ -67,16 +62,13 @@
         </p>
       </nav>
     </header>
-
     <main id="contenu" tabindex="-1">
       <div class="intro">
         <h1>Votre quotidien médical,<br>simplement bien équipé.</h1>
       </div>
-
       <section class="carrousel" aria-label="À la une">
         <ul id="une-defile" class="defile liste-reset" tabindex="0" aria-label="Offres à la une, à faire défiler">
           <li id="une-1" class="slide">
-
             <picture>
               <source media="(min-width: 48rem)" srcset="img/banniere-large.jpg">
               <img src="img/banniere-carree.jpg" alt="Tensiomètre et stéthoscope dans un cabinet médical" width="800" height="800" fetchpriority="high">
@@ -129,7 +121,6 @@
       <p class="presentation">
         Althea Systems accompagne les professionnels de santé dans l’équipement de leur cabinet. Retrouvez le matériel adapté aux gestes de chaque jour.
       </p>
-
       <section class="categories" aria-labelledby="titre-categories">
         <h2 id="titre-categories">Les univers du cabinet</h2>
         <ul class="liste-reset">
@@ -147,16 +138,13 @@
           </li>
         </ul>
       </section>
-
       <section class="top-produits" aria-labelledby="titre-top">
         <h2 id="titre-top">Les Top Produits du moment</h2>
         <p id="message-selection-accueil" aria-live="polite"></p>
         <ul id="selection-accueil" class="liste-top liste-reset">
-
         </ul>
       </section>
     </main>
-
     <footer class="pied">
       <nav aria-label="Informations légales">
         <h2>Informations</h2>

@@ -1,7 +1,7 @@
 import { chargerProduits } from './produits.js';
 import { montrerChargement, montrerErreurDonnees } from './chargement.js';
 import { initialiserPanier as chargerPanier } from './panier.js';
-import { initialiserPanier, afficherPanier } from './vue-panier.js';
+import { initialiserPagePanier, afficherPanier } from './vue-panier.js';
 import { CLE, recharger } from './panier.js';
 import { initialiserRecherche } from './recherche.js';
 import { initialiserFiche } from './fiche.js';
@@ -27,16 +27,12 @@ try {
 if (donneesPretes) {
   initialiserCatalogue();
   mettreAJourIcone();
-
   initialiserCarrousel();
-
   initialiserFiche();
   initialiserSelections();
   chargerAvis();
-
   initialiserRecherche();
-
-  initialiserPanier();
+  initialiserPagePanier();
   window.addEventListener('storage', (event) => {
     if (event.key !== CLE && event.key !== null) return;
     recharger();

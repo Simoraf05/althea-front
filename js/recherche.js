@@ -82,7 +82,8 @@ export function afficherResultats(criteres) {
   const debut = performance.now();
   const selection = chercher(produits, criteres);
   afficherCatalogue(document.querySelector('#resultats-produits'), selection);
-  document.querySelector('#titre-resultats').textContent = `Résultats pour « ${criteres.mot} » : ${selection.length} produits`;
+  const titre = criteres.mot.trim() ? `Résultats pour « ${criteres.mot} »` : 'Tous les produits';
+  document.querySelector('#titre-resultats').textContent = `${titre} : ${selection.length} produit${selection.length > 1 ? 's' : ''}`;
   document.querySelector('#aucun-resultat').hidden = selection.length !== 0;
   if (performance.now() - debut > 100) console.warn('La recherche dépasse 100 ms.');
 }
