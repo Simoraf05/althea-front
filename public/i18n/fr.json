@@ -256,5 +256,7 @@
   "mdp-regle-majuscule": "une majuscule",
   "mdp-regle-minuscule": "une minuscule",
   "mdp-regle-chiffre": "un chiffre",
-  "mdp-regle-special": "un caractère spécial"
+  "mdp-regle-special": "un caractère spécial",
+  "message-creation": "Création du compte de démonstration…",
+  "inscription-simulation-ok": "Inscription terminée en mode démonstration. Aucun compte réel n’a été créé."
 }

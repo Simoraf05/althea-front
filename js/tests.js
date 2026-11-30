@@ -49,6 +49,7 @@ export function lancerTests() {
     ['les 5 règles acceptent Abcdef1!', verifierMotDePasse('Abcdef1!') && reglesManquantes('Abcdef1!').length === 0],
     ['un mot de passe sans majuscule est refusé', !verifierMotDePasse('abcdefg1')],
     ['la confirmation et les CGU sont vérifiées', Boolean(verifierInscription({ prenom: 'Ada', nom: 'Lovelace', email: 'ada@example.org', mdp: 'Abcdef1!', confirmation: 'Autre1!!', cgu: false }).confirmation)],
+    ['une inscription valide passe la validation', Object.keys(verifierInscription({ prenom: 'Ada', nom: 'Lovelace', email: 'ada@example.org', mdp: 'Abcdef1!', confirmation: 'Abcdef1!', cgu: true })).length === 0],
     ['le produit piégé du catalogue reste du texte', produitValide(produitPiege) && (() => { const titre = creerCarte(produitPiege).querySelector('h3'); return !titre.querySelector('img') && titre.textContent === t(produitPiege.nom) && titre.textContent.includes('<img'); })()],
     ['le HTML d’un avis piégé reste affiché comme texte', (() => { const ligne = creerCarteAvis(avisPiege); return !ligne.querySelector('img, b') && ligne.querySelector('.avis-auteur').textContent === avisPiege.auteur && ligne.querySelector('.avis-texte').textContent === avisPiege.texte; })()],
     ['le stockage Althea ne contient que panier et préférences langue/thème', [...Array(localStorage.length).keys()].map((i) => localStorage.key(i)).filter((key) => key?.startsWith('althea-')).every((key) => ['althea-panier-v1', 'althea-langue'].includes(key))],

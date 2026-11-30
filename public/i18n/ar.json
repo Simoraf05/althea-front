@@ -263,5 +263,7 @@
   "mdp-regle-majuscule": "حرف كبير",
   "mdp-regle-minuscule": "حرف صغير",
   "mdp-regle-chiffre": "رقم",
-  "mdp-regle-special": "رمز خاص"
+  "mdp-regle-special": "رمز خاص",
+  "message-creation": "جارٍ إنشاء حساب تجريبي…",
+  "inscription-simulation-ok": "اكتمل التسجيل التجريبي. لم يتم إنشاء حساب حقيقي."
 }

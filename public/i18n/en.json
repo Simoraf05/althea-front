@@ -263,5 +263,7 @@
   "Oxymètre de pouls au doigt": "Fingertip pulse oximeter",
   "Thermomètre frontal sans contact": "Non-contact forehead thermometer",
   "Brassard grande taille 32-52 cm": "Large blood pressure cuff, 32–52 cm",
-  "Gants nitrile <img src=\"x\" onerror=\"alert('Piège XSS')\">": "Nitrile gloves <img src=\"x\" onerror=\"alert('XSS test')\">"
+  "Gants nitrile <img src=\"x\" onerror=\"alert('Piège XSS')\">": "Nitrile gloves <img src=\"x\" onerror=\"alert('XSS test')\">",
+  "message-creation": "Creating demo account…",
+  "inscription-simulation-ok": "Demo registration complete. No real account was created."
 }

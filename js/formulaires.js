@@ -49,6 +49,7 @@ function initialiserRegles(champ) {
   };
   champ.addEventListener('input', mettreAJour);
   mettreAJour();
+  return mettreAJour;
 }
 
 export function initialiserInscription() {
@@ -56,16 +57,32 @@ export function initialiserInscription() {
   if (!form) return;
   form.noValidate = true;
   const mdp = form.elements.namedItem('mdp');
-  initialiserRegles(mdp);
-  form.addEventListener('submit', (event) => {
+  const mettreAJourRegles = initialiserRegles(mdp);
+  const bouton = form.querySelector('[type=submit]');
+  const message = form.querySelector('#message-inscription');
+  form.addEventListener('submit', async (event) => {
     event.preventDefault();
+    if (message) message.textContent = '';
     const donnees = lire(form);
     const erreurs = verifierInscription({ ...donnees, cgu: form.elements.namedItem('cgu').checked });
     if (erreurs.mdp) {
       const regles = reglesManquantes(donnees.mdp).map((cle) => t(`mdp-${cle}`)).join(', ');
       erreurs.mdp = t('mdp-manque', { regles });
     }
-    afficherErreurs(form, erreurs);
+    if (!afficherErreurs(form, erreurs)) return;
+    if (bouton) {
+      bouton.disabled = true;
+      bouton.setAttribute('aria-busy', 'true');
+    }
+    if (message) message.textContent = t('message-creation');
+    await new Promise((resolve) => window.setTimeout(resolve, 500));
+    if (message) message.textContent = t('inscription-simulation-ok');
+    form.reset();
+    mettreAJourRegles?.();
+    if (bouton) {
+      bouton.disabled = false;
+      bouton.removeAttribute('aria-busy');
+    }
   });
 }
 
