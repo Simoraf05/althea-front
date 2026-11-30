@@ -1,33 +1,5 @@
 const LANGUES = Object.freeze({ fr: { dir: 'ltr', locale: 'fr-FR' }, en: { dir: 'ltr', locale: 'en-GB' }, ar: { dir: 'rtl', locale: 'ar-EG' } });
 const CLE_LANGUE = 'althea-langue';
-const TEXTES = {
-  'Accueil': ['Home', 'الرئيسية'], 'Diagnostic': ['Diagnostics', 'التشخيص'],
-  'Conditions générales': ['Terms and conditions', 'الشروط والأحكام'], 'Mentions légales': ['Legal notice', 'إشعار قانوني'],
-  'Contact': ['Contact', 'اتصل بنا'], 'Se connecter': ['Sign in', 'تسجيل الدخول'], 'S’inscrire': ['Sign up', 'إنشاء حساب'],
-  'À propos d’Althea Systems': ['About Althea Systems', 'عن ألتيا سيستمز'], 'Rechercher un produit': ['Search for a product', 'ابحث عن منتج'],
-  'Rechercher': ['Search', 'بحث'], 'Ex. tensiomètre': ['e.g. blood pressure monitor', 'مثال: جهاز قياس الضغط'],
-  'Panier': ['Cart', 'السلة'], 'Créer un compte': ['Create an account', 'إنشاء حساب'], 'Mot de passe': ['Password', 'كلمة المرور'],
-  'Mot de passe (obligatoire)': ['Password (required)', 'كلمة المرور (مطلوبة)'], 'Confirmer le mot de passe (obligatoire)': ['Confirm password (required)', 'تأكيد كلمة المرور (مطلوب)'],
-  'Prénom (obligatoire)': ['First name (required)', 'الاسم الأول (مطلوب)'], 'Nom (obligatoire)': ['Last name (required)', 'اسم العائلة (مطلوب)'],
-  'Adresse e-mail (obligatoire)': ['Email address (required)', 'البريد الإلكتروني (مطلوب)'], 'J’accepte les': ['I accept the', 'أوافق على'],
-  'conditions générales (obligatoire)': ['terms and conditions (required)', 'الشروط والأحكام (مطلوبة)'], 'Créer mon compte': ['Create my account', 'إنشاء حسابي'],
-  'Adresse e-mail': ['Email address', 'البريد الإلكتروني'], 'Saisissez votre prénom.': ['Enter your first name.', 'أدخل اسمك الأول.'],
-  'Saisissez votre nom.': ['Enter your last name.', 'أدخل اسم العائلة.'], 'Saisissez une adresse e-mail valide.': ['Enter a valid email address.', 'أدخل بريدًا إلكترونيًا صالحًا.'],
-  'Choisissez un mot de passe d’au moins 12 caractères.': ['Choose a password with at least 8 characters.', 'اختر كلمة مرور من 8 أحرف على الأقل.'],
-  'Confirmez votre mot de passe.': ['Confirm your password.', 'أكد كلمة المرور.'], 'Se connecter · Althea Systems': ['Sign in · Althea Systems', 'تسجيل الدخول · ألتيا سيستمز'],
-  'Créer un compte · Althea Systems': ['Create an account · Althea Systems', 'إنشاء حساب · ألتيا سيستمز'],
-  'Rechercher · Althea Systems': ['Search · Althea Systems', 'بحث · ألتيا سيستمز'],
-  'Titre du produit': ['Product name', 'اسم المنتج'], 'Nom': ['Name', 'الاسم'], 'Description': ['Description', 'الوصف'],
-  'Caractéristique': ['Feature', 'الميزة'], 'Prix en euros': ['Price in euros', 'السعر باليورو'], 'Minimum': ['Minimum', 'الحد الأدنى'],
-  'Maximum': ['Maximum', 'الحد الأقصى'], 'Catégories': ['Categories', 'الفئات'], 'Disponibles seulement': ['In stock only', 'المتاح فقط'],
-  'Trier par': ['Sort by', 'ترتيب حسب'], 'Prix croissant': ['Price: low to high', 'السعر: من الأقل إلى الأعلى'],
-  'Prix décroissant': ['Price: high to low', 'السعر: من الأعلى إلى الأقل'], 'Nouveauté': ['Newest', 'الأحدث'], 'Disponibilité': ['Availability', 'التوفر'],
-  'Appliquer les filtres': ['Apply filters', 'تطبيق عوامل التصفية'], 'Résultats': ['Results', 'النتائج'],
-  'Aucun produit ne correspond à ces critères.': ['No products match these filters.', 'لا توجد منتجات تطابق عوامل التصفية.'],
-  'E-mail ou mot de passe incorrect.': ['Email or password is incorrect.', 'البريد الإلكتروني أو كلمة المرور غير صحيحة.'],
-  'Mot de passe oublié ?': ['Forgot password?', 'هل نسيت كلمة المرور؟'], 'Pas encore de compte ?': ['No account yet?', 'ليس لديك حساب بعد؟'],
-  'Aller au contenu': ['Skip to content', 'انتقل إلى المحتوى'], 'Chargement du catalogue…': ['Loading the catalog…', 'جارٍ تحميل الكتالوج…'],
-};
 
 let dictionnaire = {};
 export const langue = () => LANGUES[document.documentElement.lang] ? document.documentElement.lang : 'fr';

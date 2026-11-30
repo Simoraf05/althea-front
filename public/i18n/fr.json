@@ -113,7 +113,6 @@
   "Menu": "Menu",
   "Menu principal": "Menu principal",
   "Photos du produit": "Photos du produit",
-  "Menu d’informations": "Menu d’informations",
   "Activer le thème clair": "Activer le thème clair",
   "Activer le thème sombre": "Activer le thème sombre",
   "Le matériel médical qui prend soin de vous": "Le matériel médical qui prend soin de vous",
@@ -181,8 +180,6 @@
   "Prix": "Prix",
   "Croissant": "Croissant",
   "Décroissant": "Décroissant",
-  "Résultats pour « {q} » : {n} produit(s)": "Résultats pour « {q} » : {n} produit(s)",
-  "Résultats : {n} produit(s)": "Résultats : {n} produit(s)",
   "{n} article": "{n} article",
   "{n} articles": "{n} articles",
   "Panier, {n} article(s)": "Panier, {n} article(s)",
@@ -247,5 +244,9 @@
   "TB-S": "TB-S",
   "TB-G": "TB-G",
   "nombre-produits.one": "{n} produit",
-  "nombre-produits.other": "{n} produits"
+  "nombre-produits.other": "{n} produits",
+  "2 utilisateurs, 99 mesures chacun": "2 utilisateurs, 99 mesures chacun",
+  "22 à 42 cm": "22 à 42 cm",
+  "(0 article)": "(0 article)",
+  "Note {n} sur 5": "Note {n} sur 5"
 }

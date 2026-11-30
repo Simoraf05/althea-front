@@ -17,7 +17,7 @@
 </head>
 
 <body>
-  <a class="evitement" href="#contenu">Aller au contenu</a>
+  <a class="evitement" href="#contenu" data-i18n="Aller au contenu">Aller au contenu</a>
 
   <header class="entete">
     <!-- Logo -->
@@ -30,7 +30,7 @@
     <!-- Cart and language selector -->
     <div class="panier-langues">
       <p class="panier">
-        <a href="panier.html" aria-label="Panier, 0 article">Panier <span class="compteur">0</span><span class="visually-hidden compteur-texte">(0 article)</span></a>
+        <a href="panier.html" aria-label="Panier, 0 article"><span data-i18n="Panier">Panier</span> <span class="compteur">0</span><span class="visually-hidden compteur-texte">(0 article)</span></a>
       </p>
 
       <select
@@ -53,18 +53,18 @@
 
       <div class="navigation-mobile">
       <button class="menu-bouton" type="button" aria-expanded="true">
-        <span class="visually-hidden">Menu</span>
+        <span class="visually-hidden" data-i18n="Menu">Menu</span>
       </button>
       <nav class="menu" aria-label="Menu principal">
           <ul class="liste-reset">
-            <li><a href="index.html">Accueil</a></li>
-            <li><a href="categorie.html" aria-current="page">Diagnostic</a></li>
-            <li><a href="index.html#conditions">Conditions générales</a></li>
-            <li><a href="index.html#mentions">Mentions légales</a></li>
-            <li><a href="mailto:contact@althea.example">Contact</a></li>
-            <li><a href="connexion.html">Se connecter</a></li>
-            <li><a href="inscription.html">S’inscrire</a></li>
-            <li><a href="index.html#presentation">À propos d’Althea Systems</a></li>
+            <li><a href="index.html" data-i18n="Accueil">Accueil</a></li>
+            <li><a href="categorie.html" aria-current="page" data-i18n="Diagnostic">Diagnostic</a></li>
+            <li><a href="index.html#conditions" data-i18n="Conditions générales">Conditions générales</a></li>
+            <li><a href="index.html#mentions" data-i18n="Mentions légales">Mentions légales</a></li>
+            <li><a href="mailto:contact@althea.example" data-i18n="Contact">Contact</a></li>
+            <li><a href="connexion.html" data-i18n="Se connecter">Se connecter</a></li>
+            <li><a href="inscription.html" data-i18n="S’inscrire">S’inscrire</a></li>
+            <li><a href="index.html#presentation" data-i18n="À propos d’Althea Systems">À propos d’Althea Systems</a></li>
           </ul>
         </nav>
     </div>
@@ -75,7 +75,7 @@
         method="get"
         role="search"
       >
-        <label for="recherche-entete">
+        <label for="recherche-entete" data-i18n="Rechercher un produit">
           Rechercher un produit
         </label>
 
@@ -86,7 +86,7 @@
           placeholder="Ex. tensiomètre"
         >
 
-        <button type="submit">
+        <button type="submit" data-i18n="Rechercher">
           Rechercher
         </button>
       </form>
@@ -105,9 +105,9 @@
   </main>
 
   <footer class="pied">
-    <nav aria-label="Informations légales"><ul class="liste-reset"><li id="conditions"><a href="#conditions">Conditions générales</a></li><li id="mentions"><a href="#mentions">Mentions légales</a></li></ul></nav>
-    <nav aria-label="Contact"><ul class="liste-reset"><li><a href="mailto:contact@althea.example">Contact</a></li></ul></nav>
-    <nav aria-label="Réseaux sociaux"><ul class="liste-reset"><li><a href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer">LinkedIn <span class="visually-hidden">(nouvel onglet)</span></a></li><li><a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer">Instagram <span class="visually-hidden">(nouvel onglet)</span></a></li></ul></nav>
+    <nav aria-label="Informations légales"><ul class="liste-reset"><li id="conditions"><a href="#conditions" data-i18n="Conditions générales">Conditions générales</a></li><li id="mentions"><a href="#mentions" data-i18n="Mentions légales">Mentions légales</a></li></ul></nav>
+    <nav aria-label="Contact"><ul class="liste-reset"><li><a href="mailto:contact@althea.example" data-i18n="Contact">Contact</a></li></ul></nav>
+    <nav aria-label="Réseaux sociaux"><ul class="liste-reset"><li><a href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer">LinkedIn <span class="visually-hidden" data-i18n="(nouvel onglet)">(nouvel onglet)</span></a></li><li><a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer">Instagram <span class="visually-hidden" data-i18n="(nouvel onglet)">(nouvel onglet)</span></a></li></ul></nav>
     <p>© 2026 Althea Systems</p>
   </footer>
 </body>

@@ -245,14 +245,12 @@
   "2 utilisateurs, 99 mesures chacun": "مستخدمان، 99 قراءة لكل مستخدم",
   "22 à 42 cm": "22 إلى 42 سم",
   "(0 article)": "(لا توجد عناصر)",
-  "Lecture facile et mise en route rapide.": "سهل القراءة وسريع الإعداد.",
-  "Appareil pratique pour le suivi à domicile.": "جهاز عملي للمتابعة في المنزل.",
-  "Test sécurité": "اختبار أمان",
   "Note {n} sur 5": "{n} من 5",
   "nombre-produits.zero": "{n} منتجات",
   "nombre-produits.one": "{n} منتج",
   "nombre-produits.two": "{n} منتجان",
   "nombre-produits.few": "{n} منتجات",
   "nombre-produits.many": "{n} منتجًا",
-  "nombre-produits.other": "{n} منتج"
+  "nombre-produits.other": "{n} منتج",
+  "© 2026 Althea Systems": "© 2026 ألتيا سيستمز"
 }
