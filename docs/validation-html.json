@@ -1,9 +1,9 @@
 {
   "date": "2026-11-30",
-  "revision": "345b0c9",
   "service": "https://validator.w3.org/nu/",
   "rapports": {
     "connexion": {
+      "sha256": "23f7cdef52bdc5d2a31741ed38c43b2c427b3e075f71444b264cf2c37ad02fec",
       "version": "26.11.28",
       "messages": [
         {
@@ -42,17 +42,18 @@
         {
           "type": "info",
           "lastLine": 19,
-          "lastColumn": 118,
+          "lastColumn": 159,
           "firstColumn": 41,
           "subType": "warning",
-          "message": "Resource violates Content Security Policy (meta tag): image “img/logo.svg” blocked by “img-src” directive.",
-          "extract": "dex.html\"><img src=\"img/logo.svg\" alt=\"Althea Systems, accueil\" width=\"240\" height=\"60\"></a>\n ",
+          "message": "Resource violates Content Security Policy (meta tag): image “/img/logo.svg” blocked by “img-src” directive.",
+          "extract": "dex.html\"><img src=\"/img/logo.svg\" alt=\"Althea Systems, accueil\" data-i18n-alt=\"Althea Systems, accueil\" width=\"240\" height=\"60\"></a>\n ",
           "hiliteStart": 10,
-          "hiliteLength": 78
+          "hiliteLength": 119
         }
       ]
     },
     "inscription": {
+      "sha256": "6b997a7b8ff4c0620eb5474506b35f747ca522077c122138f767f5b28c1f2342",
       "version": "26.11.28",
       "messages": [
         {
@@ -91,13 +92,13 @@
         {
           "type": "info",
           "lastLine": 19,
-          "lastColumn": 118,
+          "lastColumn": 159,
           "firstColumn": 41,
           "subType": "warning",
-          "message": "Resource violates Content Security Policy (meta tag): image “img/logo.svg” blocked by “img-src” directive.",
-          "extract": "dex.html\"><img src=\"img/logo.svg\" alt=\"Althea Systems, accueil\" width=\"240\" height=\"60\"></a>\n ",
+          "message": "Resource violates Content Security Policy (meta tag): image “/img/logo.svg” blocked by “img-src” directive.",
+          "extract": "dex.html\"><img src=\"/img/logo.svg\" alt=\"Althea Systems, accueil\" data-i18n-alt=\"Althea Systems, accueil\" width=\"240\" height=\"60\"></a>\n ",
           "hiliteStart": 10,
-          "hiliteLength": 78
+          "hiliteLength": 119
         }
       ]
     }

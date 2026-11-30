@@ -6,13 +6,13 @@ Le projet utilise HTML, CSS et JavaScript. Les formulaires de compte restent des
 
 | Protection | Où | Rôle |
 |---|---|---|
-| CSP et referrer | Head des six pages | Limiter les ressources au site et les informations transmises aux autres sites. |
+| CSP et referrer | Head des sept pages | Limiter les ressources au site et les informations transmises aux autres sites. |
 | POST | Connexion et inscription | Garder les mots de passe hors de l’adresse. HTTPS sera nécessaire en production. |
 | required, type et minlength | Champs des formulaires | Aider à corriger les saisies invalides. |
 | noopener noreferrer | Liens ouverts dans un nouvel onglet | Protéger l’onglet d’origine. |
 | .gitignore | Racine du projet | Exclure les secrets et les fichiers locaux. |
 
-Une politique CSP est ajoutée dans le `head` des six pages. Elle limite le chargement des ressources à celles du site et bloque notamment les scripts et styles intégrés directement au HTML. Une balise `referrer` limite aussi les informations d’adresse transmises vers les autres sites.
+Une politique CSP est ajoutée dans le `head` des sept pages. Elle limite le chargement des ressources à celles du site et bloque notamment les scripts et styles intégrés directement au HTML. Une balise `referrer` limite aussi les informations d’adresse transmises vers les autres sites.
 
 Les liens externes ouverts dans un nouvel onglet utilisent `rel="noopener noreferrer"`. Le texte « nouvel onglet » est prévu pour les lecteurs d’écran.
 
@@ -22,7 +22,7 @@ La recherche utilise `GET` : les critères sont placés dans l’adresse. La con
 
 Les attributs `required`, `type="email"`, `minlength` et `maxlength` vérifient une partie de la saisie dans le navigateur. Les champs de compte utilisent aussi `autocomplete` pour les gestionnaires de mots de passe.
 
-Ces contrôles peuvent être contournés. Le serveur devra vérifier les données et comparer les deux mots de passe de l’inscription. Avec Live Server, l’envoi des formulaires de compte peut afficher « Cannot POST », car aucun traitement n’est prévu.
+Ces contrôles peuvent être contournés. Le JavaScript compare les mots de passe et intercepte les formulaires de démonstration. Le serveur devra refaire les vérifications. Aucun traitement de compte réel n’est fourni.
 
 ## Tests enregistrés
 

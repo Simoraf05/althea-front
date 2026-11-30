@@ -52,7 +52,7 @@ Le formulaire contient l’adresse e-mail et le mot de passe. Les deux champs so
 
 ### Inscription — inscription.html
 
-Le formulaire demande le prénom, le nom, l’adresse e-mail, le mot de passe et sa confirmation. Une case obligatoire permet d’accepter les CGU. Le mot de passe demande au moins 12 caractères. Les deux mots de passe ne sont pas encore comparés.
+Le formulaire demande le prénom, le nom, l’adresse e-mail, le mot de passe et sa confirmation. Une case obligatoire permet d’accepter les CGU. Le mot de passe demande au moins 8 caractères, avec majuscule, minuscule, chiffre et caractère spécial. La confirmation est comparée en JavaScript.
 
 ## Classes réutilisées
 
@@ -75,3 +75,7 @@ Les produits sont regroupés dans `js/produits.js`. Le catalogue, les résultats
 `panier.html` contient un titre, un message pour le panier vide, une liste de lignes et le total. JavaScript crée les lignes et actualise l’affichage après un ajout, une modification ou une suppression.
 
 Les avis de la fiche sont chargés depuis `data/avis.json`. Les étoiles ont un texte équivalent pour le lecteur d’écran. La recherche, les avis et les ajouts utilisent des messages annoncés avec `aria-live`.
+
+## Jour 4
+
+Les produits et les avis sont chargés depuis public/data/. Les trois dictionnaires sont dans public/i18n/. Le projet démarre avec Vite et construit les sept pages dans dist/.

@@ -1,5 +1,7 @@
 # Audit — TP 1, 2 et 3
 
+Les sections initiales conservent les résultats des Jours 1 à 3. Le contrôle du Jour 4 figure à la fin.
+
 Contrôle du 4 novembre 2026, avec Edge et un serveur local.
 
 ## Structure et affichage
@@ -50,3 +52,7 @@ Le 4 novembre 2026, la branche distante `Ryan_Mambou` contient la version du jou
 Le dernier contrôle vérifie le chargement des sept pages sans erreur JavaScript ni CSP, les dix tests et la conservation du total de 69,00 € après rechargement du panier.
 
 Les captures sont dans `captures/` et dans le README. Les choix de mise en page sont dans [responsive.md](responsive.md), les protections dans [securite.md](securite.md) et les scénarios JavaScript dans [tests-js.md](tests-js.md).
+
+## Contrôle du Jour 4
+
+Les vérifications récentes sont dans [demo.md](demo.md) et [intersession.md](intersession.md). Les résultats Lighthouse antérieurs concernent le Jour 3 et ne sont pas présentés comme une nouvelle mesure du Jour 4. Le contrôle au lecteur d’écran et la démonstration avec un camarade restent à confirmer.

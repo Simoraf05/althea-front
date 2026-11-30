@@ -48,3 +48,7 @@ Sur téléphone, le bouton ouvre le menu et annonce son état avec `aria-expande
 Les lignes du panier restent empilées pour être lisibles à 320 px. Le mode sombre conserve les couleurs définies au jour 2. Les boutons du carrousel respectent la préférence de réduction des animations.
 
 Les captures ont été renouvelées avec les fonctions du jour 3. Les tests interactifs sont dans [tests-js.md](tests-js.md).
+
+## Jour 4
+
+84 affichages ont été contrôlés : sept pages, français et arabe, clair et sombre, à 320, 768 et 1 280 px. Aucun débordement horizontal. Le carrousel inverse le sens de défilement en arabe. Les captures ont été actualisées le 30 novembre 2026.
