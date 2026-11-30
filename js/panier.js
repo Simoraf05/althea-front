@@ -1,8 +1,6 @@
 import { trouverProduit } from './produits.js';
 
 export const CLE = 'althea-panier';
-
-// Le stockage peut être modifié dans l’inspecteur : chaque ligne est vérifiée.
 export function charger() {
   try {
     const lignes = JSON.parse(localStorage.getItem(CLE)) ?? [];
@@ -22,8 +20,6 @@ export function charger() {
     return [];
   }
 }
-
-// On retrouve les articles sauvegardés quand on ouvre une nouvelle page.
 export const panier = charger();
 
 const sauvegarder = () => {
@@ -45,8 +41,6 @@ export const stockageDisponible = () => {
     return false;
   }
 };
-
-// Un nouvel ajout augmente la quantité si le produit est déjà présent.
 export function ajouter(id) {
   const produit = trouverProduit(id);
   if (!produit || produit.stock === 0) return false;
@@ -78,8 +72,6 @@ export function changerQuantite(id, quantite) {
 }
 
 export const compterArticles = () => panier.reduce((somme, ligne) => somme + ligne.quantite, 0);
-
-// On calcule en centimes pour éviter les erreurs d’arrondi des décimales.
 export const calculerTotal = () => panier.reduce((somme, { id, quantite }) =>
   somme + Math.round(trouverProduit(id).prix * 100) * quantite, 0) / 100;
 

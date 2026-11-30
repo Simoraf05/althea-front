@@ -1,7 +1,3 @@
-/* Contrastes texte / texte discret / primaire / alerte sur fond puis surface :
-   clair : 11,98/11,08 ; 6,22/5,76 ; 7,50/6,94 ; 6,64/6,14.
-   sombre : 15,06/12,56 ; 9,69/8,08 ; 10,84/9,04 ; 9,44/7,87. */
-/* Les variables regroupent les couleurs pour les modifier à un seul endroit. */
 :root {
   color-scheme: light dark;
   --couleur-primaire: #125c4c;
@@ -14,14 +10,13 @@
   --couleur-surface: #f0f1e9;
   --couleur-bordure: #bac4b8;
   --couleur-alerte: #a32f30;
-  /* Police, espacements et arrondis */
+
   --police: 'Segoe UI', Arial, sans-serif;
   --espace: 1rem;
   --rayon: 8px;
   --rayon-grand: 16px;
 }
 
-/* Le mode sombre suit le réglage de l’appareil. */
 @media (prefers-color-scheme: dark) {
   :root {
     --couleur-primaire: #9bdbc1;

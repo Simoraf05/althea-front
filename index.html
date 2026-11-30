@@ -2,7 +2,7 @@
 <html lang="fr">
   <head>
     <meta charset="utf-8">
-    <!-- La CSP limite le chargement des ressources à celles du site. -->
+
     <meta http-equiv="Content-Security-Policy" content="default-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
     <meta name="referrer" content="strict-origin-when-cross-origin">
     <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -15,13 +15,13 @@
     <script type="module" src="js/main.js"></script>
   </head>
   <body>
-    <!-- Ce lien permet de passer le menu quand on navigue au clavier. -->
+
     <a class="evitement" href="#contenu">Aller au contenu</a>
-    <!-- En-tête commun : logo, recherche et liens du menu. -->
+
     <header class="entete">
       <a class="logo" href="index.html"><img src="img/logo.svg" alt="Althea Systems, accueil" width="240" height="60"></a>
       <a class="panier" href="panier.html">Panier <span class="visually-hidden compteur-texte">(0 article)</span></a>
-      <!-- Le script change aria-expanded ; sans JavaScript, le menu reste ouvert. -->
+
       <button class="menu-bouton" type="button" aria-expanded="true" aria-controls="menu-principal"><span aria-hidden="true">☰</span> Menu</button>
       <form class="recherche" role="search" action="recherche.html" method="get">
         <label class="visually-hidden" for="q">Rechercher un produit</label>
@@ -67,16 +67,16 @@
         </p>
       </nav>
     </header>
-    <!-- main contient le contenu propre à cette page. -->
+
     <main id="contenu" tabindex="-1">
       <div class="intro">
         <h1>Votre quotidien médical,<br>simplement bien équipé.</h1>
       </div>
-      <!-- Les trois images défilent avec le CSS, sans JavaScript. -->
+
       <section class="carrousel" aria-label="À la une">
         <ul id="une-defile" class="defile liste-reset" tabindex="0" aria-label="Offres à la une, à faire défiler">
           <li id="une-1" class="slide">
-            <!-- picture choisit une image adaptée à la taille de l’écran. -->
+
             <picture>
               <source media="(min-width: 48rem)" srcset="img/banniere-large.jpg">
               <img src="img/banniere-carree.jpg" alt="Tensiomètre et stéthoscope dans un cabinet médical" width="800" height="800" fetchpriority="high">
@@ -129,7 +129,7 @@
       <p class="presentation">
         Althea Systems accompagne les professionnels de santé dans l’équipement de leur cabinet. Retrouvez le matériel adapté aux gestes de chaque jour.
       </p>
-      <!-- Chaque catégorie est un lien avec une image et un nom. -->
+
       <section class="categories" aria-labelledby="titre-categories">
         <h2 id="titre-categories">Les univers du cabinet</h2>
         <ul class="liste-reset">
@@ -147,16 +147,16 @@
           </li>
         </ul>
       </section>
-      <!-- Les cartes gardent la même structure : image, nom, prix et stock. -->
+
       <section class="top-produits" aria-labelledby="titre-top">
         <h2 id="titre-top">Les Top Produits du moment</h2>
         <p id="message-selection-accueil" aria-live="polite"></p>
         <ul id="selection-accueil" class="liste-top liste-reset">
-          <!-- Ces cartes reprennent les données du catalogue. -->
+
         </ul>
       </section>
     </main>
-    <!-- Pied visible sur ordinateur ; sur mobile, les liens sont dans le menu. -->
+
     <footer class="pied">
       <nav aria-label="Informations légales">
         <h2>Informations</h2>

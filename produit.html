@@ -2,7 +2,7 @@
 <html lang="fr">
   <head>
     <meta charset="utf-8">
-    <!-- La CSP limite le chargement des ressources à celles du site. -->
+
     <meta http-equiv="Content-Security-Policy" content="default-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
     <meta name="referrer" content="strict-origin-when-cross-origin">
     <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -19,13 +19,13 @@
     <meta property="og:type" content="product">
   </head>
   <body>
-    <!-- Ce lien permet de passer le menu quand on navigue au clavier. -->
+
     <a class="evitement" href="#contenu">Aller au contenu</a>
-    <!-- En-tête commun : logo, recherche et liens du menu. -->
+
     <header class="entete">
       <a class="logo" href="index.html"><img src="img/logo.svg" alt="Althea Systems, accueil" width="240" height="60"></a>
       <a class="panier" href="panier.html">Panier <span class="visually-hidden compteur-texte">(0 article)</span></a>
-      <!-- Le script change aria-expanded ; sans JavaScript, le menu reste ouvert. -->
+
       <button class="menu-bouton" type="button" aria-expanded="true" aria-controls="menu-principal"><span aria-hidden="true">☰</span> Menu</button>
       <form class="recherche" role="search" action="recherche.html" method="get">
         <label class="visually-hidden" for="q">Rechercher un produit</label>
@@ -71,7 +71,7 @@
         </p>
       </nav>
     </header>
-    <!-- main contient le contenu propre à cette page. -->
+
     <main id="contenu" tabindex="-1">
       <nav class="ariane" aria-label="Fil d’Ariane">
         <ol class="liste-reset">
@@ -87,7 +87,7 @@
         </ol>
       </nav>
       <article class="fiche" data-id="tensiometre">
-        <!-- La galerie réutilise le défilement CSS du carrousel. -->
+
         <section class="fiche-images" aria-label="Photos du produit">
           <ul class="defile galerie liste-reset" tabindex="0" aria-label="Photos du tensiomètre, à faire défiler">
             <li>
@@ -113,7 +113,7 @@
           <p class="stock stock-rupture">
             Disponibilité : en rupture de stock
           </p>
-          <!-- Le script vérifie aussi le stock et la quantité avant l’ajout. -->
+
           <form class="achat" action="panier.html" method="post">
             <label for="quantite">Quantité</label>
             <input id="quantite" name="quantite" type="number" min="1" max="10" value="1" disabled>
@@ -160,7 +160,7 @@
               Mesurez le tour du bras à mi-distance entre l’épaule et le coude, avec un mètre souple.
             </p>
             <section class="defile-tableau" tabindex="0" aria-labelledby="tableau-tailles">
-              <!-- scope indique les titres des lignes et des colonnes. -->
+
               <table>
                 <caption id="tableau-tailles">Tailles des brassards (exemples)</caption>
                 <thead>
@@ -244,18 +244,17 @@
         <h2 id="titre-similaires">Produits similaires</h2>
         <p id="message-selection-similaires" aria-live="polite"></p>
         <ul id="selection-similaires" class="liste-top liste-reset">
-          <!-- Ces cartes reprennent les données du catalogue. -->
+
         </ul>
       </section>
 
-      <!-- Les avis sont chargés depuis le fichier JSON, puis écrits comme du texte. -->
       <section class="avis" aria-labelledby="titre-avis">
         <h2 id="titre-avis">Avis clients</h2>
         <p id="etat-avis" aria-live="polite">Chargement des avis…</p>
         <ul id="liste-avis" class="liste-reset"></ul>
       </section>
     </main>
-    <!-- Pied visible sur ordinateur ; sur mobile, les liens sont dans le menu. -->
+
     <footer class="pied">
       <nav aria-label="Informations légales">
         <h2>Informations</h2>

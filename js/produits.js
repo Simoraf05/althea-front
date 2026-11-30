@@ -1,4 +1,3 @@
-// Les prix sont des exemples. Les deux produits épuisés servent à tester le tri.
 export const produits = [
   { id: 'tensiometre', nom: 'Tensiomètre électronique de bras', prix: 49.9, stock: 0, prioritaire: true,
     categorie: 'diagnostic', image: 'img/tensiometre-face-800.jpg', description: 'Tensiomètre de bras numérique.', caracteristique: 'Brassard 22 à 42 cm, mémoire de 60 mesures.' },

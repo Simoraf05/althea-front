@@ -2,8 +2,6 @@ import { panier, changerQuantite, supprimer, calculerTotal, stockageDisponible }
 import { trouverProduit } from './produits.js';
 import { formaterPrix } from './outils.js';
 import { mettreAJourIcone } from './icone-panier.js';
-
-// On refait les lignes et le total à partir du contenu du panier.
 export function afficherPanier() {
   const liste = document.querySelector('#lignes-panier');
   if (!liste) return;
@@ -43,7 +41,6 @@ export function afficherPanier() {
   document.querySelector('#panier-vide').hidden = panier.length !== 0;
   document.querySelector('#total').textContent = formaterPrix(calculerTotal());
   mettreAJourIcone();
-  // Une mise à jour venant d’un autre onglet ne doit pas faire perdre le focus.
   if (focusDansListe) {
     const nouveauChamp = document.getElementById(idActif);
     if (nouveauChamp) nouveauChamp.focus();

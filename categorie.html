@@ -2,7 +2,7 @@
 <html lang="fr">
   <head>
     <meta charset="utf-8">
-    <!-- La CSP limite le chargement des ressources à celles du site. -->
+
     <meta http-equiv="Content-Security-Policy" content="default-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
     <meta name="referrer" content="strict-origin-when-cross-origin">
     <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -15,13 +15,13 @@
     <script type="module" src="js/main.js"></script>
   </head>
   <body>
-    <!-- Ce lien permet de passer le menu quand on navigue au clavier. -->
+
     <a class="evitement" href="#contenu">Aller au contenu</a>
-    <!-- En-tête commun : logo, recherche et liens du menu. -->
+
     <header class="entete">
       <a class="logo" href="index.html"><img src="img/logo.svg" alt="Althea Systems, accueil" width="240" height="60"></a>
       <a class="panier" href="panier.html">Panier <span class="visually-hidden compteur-texte">(0 article)</span></a>
-      <!-- Le script change aria-expanded ; sans JavaScript, le menu reste ouvert. -->
+
       <button class="menu-bouton" type="button" aria-expanded="true" aria-controls="menu-principal"><span aria-hidden="true">☰</span> Menu</button>
       <form class="recherche" role="search" action="recherche.html" method="get">
         <label class="visually-hidden" for="q">Rechercher un produit</label>
@@ -67,9 +67,9 @@
         </p>
       </nav>
     </header>
-    <!-- main contient le contenu propre à cette page. -->
+
     <main id="contenu" tabindex="-1">
-      <!-- Le bandeau présente la catégorie avec son image et son titre. -->
+
       <section class="bandeau" aria-labelledby="titre-categorie">
         <img src="img/categorie-diagnostic.png" alt="" width="1448" height="1086" fetchpriority="high">
         <h1 id="titre-categorie">Catalogue</h1>
@@ -90,11 +90,11 @@
           <p id="nb-produits" aria-live="polite"></p>
           <p id="message-catalogue" aria-live="polite"></p>
         </div>
-        <!-- Les données du catalogue sont dans js/produits.js. -->
+
         <ul id="liste-produits" class="produits liste-reset">
-          <!-- Les cartes sont créées dans js/catalogue.js. -->
+
         </ul>
-        <!-- La pagination est préparée en HTML ; la liste reste statique. -->
+
         <nav class="pagination" aria-label="Pagination">
           <ul class="liste-reset">
             <li>
@@ -113,7 +113,7 @@
         </nav>
       </section>
     </main>
-    <!-- Pied visible sur ordinateur ; sur mobile, les liens sont dans le menu. -->
+
     <footer class="pied">
       <nav aria-label="Informations légales">
         <h2>Informations</h2>

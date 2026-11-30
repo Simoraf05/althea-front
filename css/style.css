@@ -1,15 +1,11 @@
-/* 1. Styles de base : les réglages communs à toutes les pages. */
-/* Les bordures et le padding sont compris dans la largeur des éléments. */
 *, *::before, *::after {
   box-sizing: border-box;
 }
 
-/* Je retire les marges par défaut pour gérer moi-même les espacements. */
 body, h1, h2, h3, p, ul, ol, dl, dd {
   margin: 0;
 }
 
-/* La police et les couleurs viennent des variables définies dans variables.css. */
 body {
   font: 1rem/1.6 var(--police);
   color: var(--couleur-texte);
@@ -17,7 +13,6 @@ body {
   overflow-wrap: anywhere;
 }
 
-/* Les images s’adaptent à leur bloc en gardant leurs proportions. */
 img {
   display: block;
   width: 100%;
@@ -25,12 +20,10 @@ img {
   height: auto;
 }
 
-/* Les champs et les boutons utilisent la même police que la page. */
 input, button, select {
   font: inherit;
 }
 
-/* Une hauteur de 44 px rend les champs et boutons plus faciles à toucher. */
 button, input, select {
   min-height: 44px;
 }
@@ -66,7 +59,6 @@ p {
   max-width: 65ch;
 }
 
-/* Je centre le contenu et je limite sa largeur sur les grands écrans. */
 main, .pied {
   width: calc(100% - 2rem);
   max-width: 70rem;
@@ -103,7 +95,6 @@ main > section, .fiche {
   margin-block-start: .5rem;
 }
 
-/* Le texte reste lisible par un lecteur d’écran, mais il est caché visuellement. */
 .visually-hidden {
   position: absolute;
   width: 1px;
@@ -113,7 +104,6 @@ main > section, .fiche {
   white-space: nowrap;
 }
 
-/* 2. Le contour permet de voir où on se trouve avec la touche Tab. */
 :focus-visible {
   outline: 3px solid var(--couleur-primaire);
   outline-offset: 4px;
@@ -132,7 +122,6 @@ main > section, .fiche {
   inset-block-start: 1rem;
 }
 
-/* 3. Flexbox aligne les éléments et les fait passer à la ligne si besoin. */
 .entete {
   position: relative;
   display: flex;
@@ -164,7 +153,6 @@ main > section, .fiche {
   text-decoration: none;
 }
 
-/* Le point indique un panier rempli ; le nombre est aussi écrit dans le HTML. */
 .panier::after {
   display: none;
   content: "";
@@ -174,7 +162,6 @@ main > section, .fiche {
   background: var(--couleur-alerte);
 }
 
-/* Le bouton reste utilisable au clavier. */
 .menu-bouton {
   display: flex;
   align-items: center;
@@ -289,7 +276,6 @@ input, select {
   display: none;
 }
 
-/* 4. Le carrousel défile sur le côté et s’arrête sur chaque image. */
 .defile {
   display: grid;
   grid-auto-flow: column;
@@ -378,7 +364,6 @@ input, select {
   background: var(--couleur-primaire);
 }
 
-/* 5. Grid organise les catégories ; Flexbox aligne le contenu des cartes. */
 .categories ul {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(min(100%, 9rem), 1fr));
@@ -421,7 +406,6 @@ input, select {
   min-width: 0;
 }
 
-/* Grid affiche les produits en colonnes selon la place disponible. */
 .produits {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
@@ -461,7 +445,6 @@ input, select {
   text-decoration: none;
 }
 
-/* La marge automatique pousse le prix en bas pour aligner les cartes. */
 .produit .prix {
   margin-block-start: auto;
   font-size: 1.3rem;
@@ -493,7 +476,6 @@ input, select {
   border-style: dashed;
 }
 
-/* 6. Bandeau et pagination de la catégorie */
 .bandeau {
   display: grid;
   border-radius: var(--rayon-grand);
@@ -544,7 +526,6 @@ input, select {
   background: var(--couleur-primaire);
 }
 
-/* 7. Fiche produit, galerie et tableau */
 .ariane ol {
   display: flex;
   flex-wrap: wrap;
@@ -665,7 +646,6 @@ tbody th {
   background: var(--couleur-fond);
 }
 
-/* 8. Filtres de recherche et formulaires de compte */
 .recherche-avancee {
   display: grid;
   gap: var(--espace);
@@ -763,7 +743,6 @@ legend {
   margin-top: .35rem;
 }
 
-/* Après une saisie incorrecte, le champ est signalé en rouge. */
 .formulaire input:user-invalid {
   border: 2px solid var(--couleur-alerte);
 }
@@ -772,9 +751,6 @@ legend {
   display: block;
 }
 
-/* 9. On part du mobile, puis on adapte la mise en page aux écrans plus larges. */
-
-/* À partir de 48rem (768 px par défaut) : affichage tablette. */
 @media (min-width: 48rem) {
   :root {
     --espace: 1.5rem;
@@ -804,7 +780,6 @@ legend {
   }
 }
 
-/* À partir de 64rem (1 024 px par défaut) : affichage ordinateur. */
 @media (min-width: 64rem) {
   :root {
     --espace: 2rem;
@@ -871,7 +846,6 @@ legend {
   }
 }
 
-/* 10. Les animations sont activées seulement si la personne les autorise. */
 @media (prefers-reduced-motion: no-preference) {
   .defile {
     scroll-behavior: smooth;
@@ -885,7 +859,6 @@ legend {
   }
 }
 
-/* 11. Logo en mode sombre (couleurs dans variables.css) */
 @media (prefers-color-scheme: dark) {
   .logo {
     background: white;
@@ -894,7 +867,6 @@ legend {
   }
 }
 
-/* 12. À l’impression, on garde la fiche et on cache le menu et les boutons. */
 @media print {
   :root {
     --couleur-texte: #000;
@@ -967,7 +939,6 @@ legend {
   }
 }
 
-/* Jour 3 : le point dépend du vrai contenu du panier. */
 .panier.a-des-articles::after {
   display: block;
 }
@@ -1004,7 +975,6 @@ legend {
   margin-top: 1rem;
 }
 
-/* Le menu est repliable sur téléphone, toujours visible sur les grands écrans. */
 .entete:has(.menu-bouton[aria-expanded="false"]) .menu {
   display: none;
 }
