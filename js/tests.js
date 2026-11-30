@@ -5,6 +5,7 @@ import { normaliser, lireNombre, lireCriteres, distance, correspondance, cherche
 import { verifierNom, verifierEmail, verifierMotDePasse, verifierInscription, reglesManquantes } from './validation.js';
 import { creerCarte } from './catalogue.js';
 import { creerCarteAvis } from './avis.js';
+import { t } from './langue.js';
 
 const avisPiege = {
   auteur: "Pirate <img src=x onerror=alert('XSS')>",
@@ -12,10 +13,7 @@ const avisPiege = {
   texte: "<b>Avis piégé</b> : ce texte doit s’afficher tel quel, sans gras.",
 };
 
-const produitPiege = {
-  id: 'gants-piege', nom: 'Gants nitrile <img src=\"x\" onerror=\"alert(1)\">',
-  prix: 12.9, stock: 60, categorie: 'consommables', image: 'img/categorie-consommables.svg',
-};
+const produitPiege = produits.find((produit) => produit.id === 'gants');
 
 export function lancerTests() {
   const p = new URLSearchParams('categorie%5B%5D=pirate&prixMax=abc&tri=__proto__&ordre=nope');
@@ -25,7 +23,7 @@ export function lancerTests() {
   const epuise = { id: 'e', stock: 0, prioritaire: false, prix: 1 };
   const tableauSource = [standard, epuise, prioritaire];
   const essais = [
-    ['7 produits réels chargés depuis les données JSON', produits.length === 7],
+    ['8 produits chargés depuis les données JSON, dont le fixture XSS', produits.length === 8 && Boolean(produitPiege)],
     ['un produit a les champs attendus', produitValide(produits[0])],
     ['formater le prix français', formaterPrix(89.9, 'fr') === '89,90 €'],
     ['prioritaire en tête', trierCatalogue(tableauSource)[0] === prioritaire],
@@ -44,14 +42,14 @@ export function lancerTests() {
     ['prix décroissants', trierPar(produits, 'prix', 'desc')[0].prix >= trierPar(produits, 'prix', 'desc').at(-1).prix],
     ['nouveautés décroissantes', trierPar(produits, 'nouveaute', 'desc')[0].dateAjout >= trierPar(produits, 'nouveaute', 'desc').at(-1).dateAjout],
     ['disponibles avant les produits épuisés', trierPar(produits, 'disponibilite')[0].stock > 0 && trierPar(produits, 'disponibilite').at(-1).stock === 0],
-    ['facettes prix et stock combinées', chercher(produits, { prixMax: 50, dispo: true }).length === 3],
+    ['facettes prix et stock combinées', chercher(produits, { prixMax: 50, dispo: true }).length === 4],
     ['N’Diaye est un nom valide', verifierNom('N’Diaye')],
     ['les chiffres seuls ne sont pas un nom', !verifierNom('12345')],
     ['une adresse e-mail sans arobase est refusée', !verifierEmail('nom.exemple.test')],
     ['les 5 règles acceptent Abcdef1!', verifierMotDePasse('Abcdef1!') && reglesManquantes('Abcdef1!').length === 0],
     ['un mot de passe sans majuscule est refusé', !verifierMotDePasse('abcdefg1')],
     ['la confirmation et les CGU sont vérifiées', Boolean(verifierInscription({ prenom: 'Ada', nom: 'Lovelace', email: 'ada@example.org', mdp: 'Abcdef1!', confirmation: 'Autre1!!', cgu: false }).confirmation)],
-    ['le produit piégé est un fixture de test et son nom reste du texte', produitValide(produitPiege) && !creerCarte(produitPiege).querySelector('h3 img') && creerCarte(produitPiege).querySelector('h3').textContent === produitPiege.nom],
+    ['le produit piégé du catalogue reste du texte', produitValide(produitPiege) && (() => { const titre = creerCarte(produitPiege).querySelector('h3'); return !titre.querySelector('img') && titre.textContent === t(produitPiege.nom) && titre.textContent.includes('<img'); })()],
     ['le HTML d’un avis piégé reste affiché comme texte', (() => { const ligne = creerCarteAvis(avisPiege); return !ligne.querySelector('img, b') && ligne.querySelector('.avis-auteur').textContent === avisPiege.auteur && ligne.querySelector('.avis-texte').textContent === avisPiege.texte; })()],
     ['le stockage Althea ne contient que panier et préférences langue/thème', [...Array(localStorage.length).keys()].map((i) => localStorage.key(i)).filter((key) => key?.startsWith('althea-')).every((key) => ['althea-panier-v1', 'althea-langue'].includes(key))],
   ];
