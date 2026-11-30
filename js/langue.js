@@ -17,7 +17,7 @@ export function t(cle, valeurs = {}) {
 }
 
 export function tn(cle, n) {
-  const forme = n === 0 && langue === 'fr' ? 'other' : new Intl.PluralRules(locale()).select(n);
+  const forme = new Intl.PluralRules(locale()).select(n);
   const choix = dictionnaire[`${cle}.${forme}`] ? `${cle}.${forme}` : `${cle}.other`;
   return t(choix, { n });
 }

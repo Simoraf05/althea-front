@@ -5,10 +5,10 @@
     <meta http-equiv="Content-Security-Policy" content="default-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
     <meta name="referrer" content="strict-origin-when-cross-origin">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Accueil · Althea Systems</title>
+    <title data-i18n="Accueil · Althea Systems">Accueil · Althea Systems</title>
     <meta name="description" content="Du matériel médical pour équiper les professionnels de santé.">
     <meta name="theme-color" content="#125c4c">
-    <link rel="icon" href="img/logo.svg">
+    <link rel="icon" href="/img/logo.svg">
     <link rel="stylesheet" href="css/variables.css">
     <link rel="stylesheet" href="css/style.css">
     <script type="module" src="js/main.js"></script>
@@ -16,7 +16,7 @@
   <body>
     <a class="evitement" href="#contenu"><span data-i18n="Aller au contenu">Aller au contenu</span></a>
     <header class="entete">
-      <a class="logo" href="index.html"><img src="img/logo.svg" alt="Althea Systems, accueil" width="240" height="60"></a>
+      <a class="logo" href="index.html"><img src="/img/logo.svg" alt="Althea Systems, accueil" data-i18n-alt="Althea Systems, accueil" width="240" height="60"></a>
       <a class="panier" href="panier.html"><span data-i18n="Panier">Panier</span> <span class="visually-hidden compteur-texte">(0 article)</span></a>
       <button class="menu-bouton" type="button" aria-expanded="true" aria-controls="menu-principal"><span aria-hidden="true">☰</span> <span data-i18n="Menu">Menu</span></button>
       <form class="recherche" role="search" action="recherche.html" method="get">
@@ -70,8 +70,8 @@
         <ul id="une-defile" class="defile liste-reset" tabindex="0" aria-label="Offres à la une, à faire défiler">
           <li id="une-1" class="slide">
             <picture>
-              <source media="(min-width: 48rem)" srcset="img/banniere-large.jpg">
-              <img src="img/banniere-carree.jpg" alt="Tensiomètre et stéthoscope dans un cabinet médical" width="800" height="800" fetchpriority="high">
+              <source media="(min-width: 48rem)" srcset="/img/banniere-large.jpg">
+              <img src="/img/banniere-carree.jpg" alt="Tensiomètre et stéthoscope dans un cabinet médical" width="800" height="800" fetchpriority="high">
             </picture>
             <div class="slide-texte">
               <p class="accroche">
@@ -84,7 +84,7 @@
             </div>
           </li>
           <li id="une-2" class="slide">
-            <img src="img/banniere-echographe.png" alt="" width="1672" height="941" loading="lazy">
+            <img src="/img/banniere-echographe.png" alt="" width="1672" height="941" loading="lazy">
             <div class="slide-texte">
               <p class="accroche">
                 <span data-i18n="Voir plus loin.">Voir plus loin.</span>
@@ -96,7 +96,7 @@
             </div>
           </li>
           <li id="une-3" class="slide">
-            <img src="img/banniere-cabinet.png" alt="" width="1672" height="941" loading="lazy">
+            <img src="/img/banniere-cabinet.png" alt="" width="1672" height="941" loading="lazy">
             <div class="slide-texte">
               <p class="accroche">
                 <span data-i18n="Un cabinet qui vous ressemble.">Un cabinet qui vous ressemble.</span>
@@ -125,16 +125,16 @@
         <h2 id="titre-categories"><span data-i18n="Les univers du cabinet">Les univers du cabinet</span></h2>
         <ul class="liste-reset">
           <li>
-            <a href="categorie.html"><img src="img/categorie-diagnostic.png" alt="" width="1448" height="1086" loading="lazy"><span><span data-i18n="Diagnostic">Diagnostic</span></span></a>
+            <a href="categorie.html"><img src="/img/categorie-diagnostic.png" alt="" width="1448" height="1086" loading="lazy"><span><span data-i18n="Diagnostic">Diagnostic</span></span></a>
           </li>
           <li>
-            <a href="categorie.html"><img src="img/categorie-soins.png" alt="" width="1448" height="1086" loading="lazy"><span><span data-i18n="Soins">Soins</span></span></a>
+            <a href="categorie.html"><img src="/img/categorie-soins.png" alt="" width="1448" height="1086" loading="lazy"><span><span data-i18n="Soins">Soins</span></span></a>
           </li>
           <li>
-            <a href="categorie.html"><img src="img/categorie-mobilier.png" alt="" width="1448" height="1086" loading="lazy"><span><span data-i18n="Mobilier">Mobilier</span></span></a>
+            <a href="categorie.html"><img src="/img/categorie-mobilier.png" alt="" width="1448" height="1086" loading="lazy"><span><span data-i18n="Mobilier">Mobilier</span></span></a>
           </li>
           <li>
-            <a href="categorie.html"><img src="img/categorie-consommables.png" alt="" width="1448" height="1086" loading="lazy"><span><span data-i18n="Consommables">Consommables</span></span></a>
+            <a href="categorie.html"><img src="/img/categorie-consommables.png" alt="" width="1448" height="1086" loading="lazy"><span><span data-i18n="Consommables">Consommables</span></span></a>
           </li>
         </ul>
       </section>

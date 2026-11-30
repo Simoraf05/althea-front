@@ -46,7 +46,7 @@ if (donneesPretes) {
   });
 }
 
-if (new URLSearchParams(location.search).has('tests')) {
+if (import.meta.env?.DEV && new URLSearchParams(location.search).has('tests')) {
   const { lancerTests } = await import('./tests.js');
   lancerTests();
 }
