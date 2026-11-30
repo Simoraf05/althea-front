@@ -94,10 +94,10 @@
   "Sous-total :": "Subtotal:",
   "Supprimer": "Remove",
   "Supprimer {nom} du panier": "Remove {nom} from the cart",
-  "Tensiomètre électronique de bras": "Electronic upper-arm blood pressure monitor",
+  "Tensiomètre électronique de bras": "Upper-arm blood pressure monitor",
   "Oxymètre de pouls": "Pulse oximeter",
   "Thermomètre sans contact": "Contactless thermometer",
-  "Stéthoscope double pavillon": "Double-head stethoscope",
+  "Stéthoscope double pavillon": "Dual-head stethoscope",
   "Glucomètre": "Blood glucose meter",
   "Tensiomètre de poignet": "Wrist blood pressure monitor",
   "Gants nitrile <img src=\"x\" onerror=\"alert(1)\">": "Nitrile gloves <img src=\"x\" onerror=\"alert(1)\">",
@@ -259,5 +259,9 @@
   "mdp-regle-majuscule": "a capital letter",
   "mdp-regle-minuscule": "a lowercase letter",
   "mdp-regle-chiffre": "a number",
-  "mdp-regle-special": "a special character"
+  "mdp-regle-special": "a special character",
+  "Oxymètre de pouls au doigt": "Fingertip pulse oximeter",
+  "Thermomètre frontal sans contact": "Non-contact forehead thermometer",
+  "Brassard grande taille 32-52 cm": "Large blood pressure cuff, 32–52 cm",
+  "Gants nitrile <img src=\"x\" onerror=\"alert('Piège XSS')\">": "Nitrile gloves <img src=\"x\" onerror=\"alert('XSS test')\">"
 }
