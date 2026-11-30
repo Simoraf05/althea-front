@@ -4,6 +4,13 @@ import { trierCatalogue, trierPar, lireTri } from './tri.js';
 import { normaliser, lireNombre, lireCriteres, distance, correspondance, chercher } from './recherche.js';
 import { verifierNom, verifierEmail, verifierMotDePasse, verifierInscription, reglesManquantes } from './validation.js';
 import { creerCarte } from './catalogue.js';
+import { creerCarteAvis } from './avis.js';
+
+const avisPiege = {
+  auteur: "Pirate <img src=x onerror=alert('XSS')>",
+  note: 1,
+  texte: "<b>Avis piégé</b> : ce texte doit s’afficher tel quel, sans gras.",
+};
 
 const produitPiege = {
   id: 'gants-piege', nom: 'Gants nitrile <img src=\"x\" onerror=\"alert(1)\">',
@@ -45,6 +52,7 @@ export function lancerTests() {
     ['un mot de passe sans majuscule est refusé', !verifierMotDePasse('abcdefg1')],
     ['la confirmation et les CGU sont vérifiées', Boolean(verifierInscription({ prenom: 'Ada', nom: 'Lovelace', email: 'ada@example.org', mdp: 'Abcdef1!', confirmation: 'Autre1!!', cgu: false }).confirmation)],
     ['le produit piégé est un fixture de test et son nom reste du texte', produitValide(produitPiege) && !creerCarte(produitPiege).querySelector('h3 img') && creerCarte(produitPiege).querySelector('h3').textContent === produitPiege.nom],
+    ['le HTML d’un avis piégé reste affiché comme texte', (() => { const ligne = creerCarteAvis(avisPiege); return !ligne.querySelector('img, b') && ligne.querySelector('.avis-auteur').textContent === avisPiege.auteur && ligne.querySelector('.avis-texte').textContent === avisPiege.texte; })()],
     ['le stockage Althea ne contient que panier et préférences langue/thème', [...Array(localStorage.length).keys()].map((i) => localStorage.key(i)).filter((key) => key?.startsWith('althea-')).every((key) => ['althea-panier-v1', 'althea-langue'].includes(key))],
   ];
   essais.forEach(([nom, ok]) => console.assert(ok, `Échec : ${nom}`));
