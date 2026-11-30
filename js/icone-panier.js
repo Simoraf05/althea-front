@@ -1,4 +1,5 @@
 import { compterArticles } from './panier.js';
+import { t } from './langue.js';
 
 export function mettreAJourIcone() {
   const nombre = compterArticles();
@@ -8,8 +9,8 @@ export function mettreAJourIcone() {
     const annonce = conteneur.querySelector('.compteur-texte');
     const lien = conteneur.querySelector('a');
     if (compteur) compteur.textContent = String(nombre);
-    if (annonce) annonce.textContent = `(${nombre} article${nombre > 1 ? 's' : ''})`;
-    if (lien) lien.setAttribute('aria-label', `Panier, ${nombre} article${nombre > 1 ? 's' : ''}`);
+    if (annonce) annonce.textContent = `(${t(nombre === 1 ? '{n} article' : '{n} articles', { n: nombre })})`;
+    if (lien) lien.setAttribute('aria-label', t('Panier, {n} article(s)', { n: nombre }));
   });
 }
 

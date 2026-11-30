@@ -1,12 +1,44 @@
-export const produits = [
-  { id: 'tensiometre-bras', nom: 'Tensiomètre électronique de bras', prix: 49.90, stock: 8, prioritaire: true, image: 'img/tensiometre.svg', categorie: 'diagnostic', description: 'Un tensiomètre électronique avec écran facile à lire.' },
-  { id: 'oxymetre', nom: 'Oxymètre de pouls', prix: 24.90, stock: 12, prioritaire: true, image: 'img/oxymetre.svg', categorie: 'diagnostic', description: 'Mesure simple de la saturation en oxygène.' },
-  { id: 'thermometre', nom: 'Thermomètre sans contact', prix: 19.90, stock: 0, prioritaire: false, image: 'img/thermometre.svg', categorie: 'diagnostic', description: 'Thermomètre infrarouge sans contact.' },
-  { id: 'stethoscope', nom: 'Stéthoscope double pavillon', prix: 35.00, stock: 6, prioritaire: true, image: 'img/stethoscope.svg', categorie: 'diagnostic', description: 'Stéthoscope polyvalent à double pavillon.' },
-  { id: 'glucometre', nom: 'Glucomètre', prix: 29.90, stock: 0, prioritaire: true, image: 'img/glucometre.svg', categorie: 'diagnostic', description: 'Appareil de mesure de la glycémie.' },
-  { id: 'tensiometre-poignet', nom: 'Tensiomètre de poignet', prix: 39.90, stock: 4, prioritaire: false, image: 'img/tensiometre-poignet.svg', categorie: 'diagnostic', description: 'Tensiomètre compact pour le poignet.' },
-  { id: 'gants-piege', nom: 'Gants nitrile <img src="x" onerror="alert(1)">', prix: 8.90, stock: 0, prioritaire: false, image: 'img/categorie-consommables.svg', categorie: 'consommables', description: 'Produit de test permanent contre les injections HTML.' },
-];
+export const produits = [];
+
+const echec = (type, message, cause) => Object.assign(new Error(message, { cause }), { type });
+const ID_VALIDE = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
+const IMAGE_VALIDEE = /^img\/[a-z0-9-]+\.(?:svg|png|jpe?g|webp)$/i;
+
+export function produitValide(p) {
+  return Boolean(p && typeof p === 'object'
+    && typeof p.id === 'string' && ID_VALIDE.test(p.id)
+    && typeof p.nom === 'string' && p.nom.trim()
+    && Number.isFinite(p.prix) && p.prix >= 0
+    && Number.isInteger(p.stock) && p.stock >= 0
+    && typeof p.categorie === 'string' && /^[a-z-]+$/.test(p.categorie)
+    && (p.description === undefined || typeof p.description === 'string')
+    && typeof p.image === 'string' && IMAGE_VALIDEE.test(p.image));
+}
+
+export async function chargerProduits(url = 'data/produits.json') {
+  let reponse;
+  try {
+    reponse = await fetch(url);
+  } catch (cause) {
+    throw echec('reseau', 'Le catalogue est inaccessible. Vérifiez votre connexion puis réessayez.', cause);
+  }
+  if (reponse.status === 404) throw echec('absent', 'Le fichier du catalogue est introuvable.');
+  if (!reponse.ok) throw echec('serveur', `Le catalogue ne peut pas être chargé (erreur ${reponse.status}).`);
+  let donnees;
+  try {
+    donnees = await reponse.json();
+  } catch (cause) {
+    throw echec('format', 'Le fichier du catalogue contient un JSON invalide.', cause);
+  }
+  if (!Array.isArray(donnees)) throw echec('format', 'Le catalogue doit être une liste de produits.');
+  const valides = donnees.filter(produitValide).map((p) => ({
+    ...p, description: p.description ?? '', caracteristiques: Array.isArray(p.caracteristiques) ? p.caracteristiques.filter((x) => typeof x === 'string') : [],
+    dateAjout: typeof p.dateAjout === 'string' && !Number.isNaN(Date.parse(p.dateAjout)) ? p.dateAjout : '1970-01-01',
+    prioritaire: p.prioritaire === true,
+  }));
+  if (!valides.length) throw echec('format', 'Le catalogue ne contient aucun produit valide.');
+  produits.splice(0, produits.length, ...valides);
+  return produits;
+}
 
 export const trouverProduit = (id) => produits.find((produit) => produit.id === id);
-

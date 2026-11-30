@@ -10,7 +10,7 @@
   <meta name="description" content="Créez votre compte Althea Systems.">
   <meta name="theme-color" content="#1d4ed8">
   <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
-  <script src="js/theme.js"></script>
+  <script type="module" src="js/theme.js"></script>
   <link rel="stylesheet" href="css/variables.css">
   <link rel="stylesheet" href="css/style.css">
   <script type="module" src="js/main.js"></script>
@@ -26,13 +26,13 @@
         <img src="img/logo.svg" alt="Althea Systems">
       </a>
     </p>
-  
+
     <!-- Cart and language selector -->
     <div class="panier-langues">
       <p class="panier">
         <a href="panier.html" aria-label="Panier, 0 article">Panier <span class="compteur">0</span><span class="visually-hidden compteur-texte">(0 article)</span></a>
       </p>
-  
+
       <select
         class="langues"
         id="choix-langue"
@@ -47,10 +47,10 @@
         <span class="theme-toggle-icon" aria-hidden="true">🌙</span>
       </button>
     </div>
-  
+
     <!-- Navigation and search -->
     <div class="recherche-menu">
-  
+
       <div class="navigation-mobile">
       <button class="menu-bouton" type="button" aria-expanded="true">
         <span class="visually-hidden">Menu</span>
@@ -68,7 +68,7 @@
           </ul>
         </nav>
     </div>
-  
+
       <form
         class="recherche"
         action="recherche.html"
@@ -78,27 +78,35 @@
         <label for="recherche-entete">
           Rechercher un produit
         </label>
-  
+
         <input
           id="recherche-entete"
           name="q"
           type="search"
           placeholder="Ex. tensiomètre"
         >
-  
+
         <button type="submit">
           Rechercher
         </button>
       </form>
-  
+
     </div>
   </header>
 
-  <main id="contenu"><h1>Créer un compte</h1><form class="formulaire" action="inscription.html" method="post">
-<p><label for="prenom">Prénom (obligatoire)</label><input id="prenom" name="prenom" autocomplete="given-name" maxlength="50" required><span class="erreur">Saisissez votre prénom.</span></p><p><label for="nom">Nom (obligatoire)</label><input id="nom" name="nom" autocomplete="family-name" maxlength="50" required><span class="erreur">Saisissez votre nom.</span></p>
-<p><label for="courriel">Adresse e-mail (obligatoire)</label><input id="courriel" name="email" type="email" autocomplete="email" maxlength="254" required><span class="erreur">Saisissez une adresse e-mail valide.</span></p>
-<p><label for="nouveau-mdp">Mot de passe (obligatoire)</label><input id="nouveau-mdp" name="mdp" type="password" autocomplete="new-password" minlength="12" aria-describedby="aide-mdp" required><span id="aide-mdp" class="aide">12 caractères au moins.</span><span class="erreur">Choisissez un mot de passe d’au moins 12 caractères.</span></p><p><label for="confirmation">Confirmer le mot de passe (obligatoire)</label><input id="confirmation" name="confirmation" type="password" autocomplete="new-password" minlength="12" required><span class="erreur">Confirmez votre mot de passe.</span></p>
-<p><input id="cgu" name="cgu" type="checkbox" required><label for="cgu">J’accepte les <a href="#conditions">conditions générales</a> (obligatoire)</label></p><button class="btn" type="submit">Créer mon compte</button></form></main>
+  <main id="contenu">
+    <h1>Créer un compte</h1>
+    <form class="formulaire" action="inscription.html" method="post">
+      <div class="resume-erreurs" tabindex="-1" hidden></div>
+      <p><label for="prenom">Prénom (obligatoire)</label><input id="prenom" name="prenom" autocomplete="given-name" maxlength="50" aria-describedby="erreur-prenom" required><span id="erreur-prenom" class="erreur" data-erreur="prenom"></span></p>
+      <p><label for="nom">Nom (obligatoire)</label><input id="nom" name="nom" autocomplete="family-name" maxlength="50" aria-describedby="erreur-nom" required><span id="erreur-nom" class="erreur" data-erreur="nom"></span></p>
+      <p><label for="courriel">Adresse e-mail (obligatoire)</label><input id="courriel" name="email" type="email" autocomplete="email" maxlength="254" aria-describedby="erreur-email" required><span id="erreur-email" class="erreur" data-erreur="email"></span></p>
+      <div class="champ"><label for="nouveau-mdp">Mot de passe (obligatoire)</label><input id="nouveau-mdp" name="mdp" type="password" autocomplete="new-password" minlength="8" aria-describedby="aide-mdp regles-mdp erreur-mdp" required><span id="aide-mdp" class="aide">Au moins 8 caractères, une majuscule, une minuscule, un chiffre et un caractère spécial.</span><ul id="regles-mdp" class="regles liste-reset" aria-label="Règles du mot de passe"><li data-regle="regle-longueur"><span class="symbole-regle" aria-hidden="true">✗ </span>8 caractères minimum <span class="visually-hidden etat-regle">à compléter</span></li><li data-regle="regle-majuscule"><span class="symbole-regle" aria-hidden="true">✗ </span>Une lettre majuscule <span class="visually-hidden etat-regle">à compléter</span></li><li data-regle="regle-minuscule"><span class="symbole-regle" aria-hidden="true">✗ </span>Une lettre minuscule <span class="visually-hidden etat-regle">à compléter</span></li><li data-regle="regle-chiffre"><span class="symbole-regle" aria-hidden="true">✗ </span>Un chiffre <span class="visually-hidden etat-regle">à compléter</span></li><li data-regle="regle-special"><span class="symbole-regle" aria-hidden="true">✗ </span>Un caractère spécial <span class="visually-hidden etat-regle">à compléter</span></li></ul><span id="erreur-mdp" class="erreur" data-erreur="mdp"></span></div>
+      <p><label for="confirmation">Confirmer le mot de passe (obligatoire)</label><input id="confirmation" name="confirmation" type="password" autocomplete="new-password" minlength="8" aria-describedby="erreur-confirmation" required><span id="erreur-confirmation" class="erreur" data-erreur="confirmation"></span></p>
+      <p><input id="cgu" name="cgu" type="checkbox" aria-describedby="erreur-cgu" required><label for="cgu">J’accepte les <a href="#conditions">conditions générales</a> (obligatoire)</label><span id="erreur-cgu" class="erreur" data-erreur="cgu"></span></p>
+      <button class="btn" type="submit">Créer mon compte</button>
+    </form>
+  </main>
 
   <footer class="pied">
     <nav aria-label="Informations légales"><ul class="liste-reset"><li id="conditions"><a href="#conditions">Conditions générales</a></li><li id="mentions"><a href="#mentions">Mentions légales</a></li></ul></nav>

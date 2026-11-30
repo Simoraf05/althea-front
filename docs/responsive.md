@@ -10,6 +10,10 @@ Les cellules ci-dessous décrivent le comportement attendu d’après les règle
 | Recherche | Prévu : filtres au-dessus des résultats. | Prévu : filtres au-dessus des résultats. | Prévu : filtres à gauche et résultats à droite. |
 | Connexion / Inscription | Prévu : formulaire en colonne. | Prévu : formulaire centré, largeur limitée. | Prévu : formulaire centré, largeur limitée. |
 
+## Langue arabe (RTL)
+
+Les espacements, alignements et ancrages utilisent les propriétés logiques CSS. Le carrousel inverse son déplacement avec `dir="rtl"`. Vérifier visuellement les sept pages avec `?lang=ar` à 360 px et à 1 280 px, puis reporter le résultat dans `docs/demo.md`.
+
 ## Carrousel sans JavaScript
 
 | Ce qui marche en CSS seul | Ce qui manque (jour 3) |

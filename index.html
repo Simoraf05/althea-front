@@ -10,7 +10,7 @@
   <meta name="description" content="Découvrez le matériel médical et les équipements de diagnostic Althea Systems.">
   <meta name="theme-color" content="#1d4ed8">
   <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
-  <script src="js/theme.js"></script>
+  <script type="module" src="js/theme.js"></script>
   <link rel="stylesheet" href="css/variables.css">
   <link rel="stylesheet" href="css/style.css">
   <script type="module" src="js/main.js"></script>
@@ -26,13 +26,13 @@
         <img src="img/logo.svg" alt="Althea Systems">
       </a>
     </p>
-  
+
     <!-- Cart and language selector -->
     <div class="panier-langues">
       <p class="panier">
         <a href="panier.html" aria-label="Panier, 0 article">Panier <span class="compteur">0</span><span class="visually-hidden compteur-texte">(0 article)</span></a>
       </p>
-  
+
       <select
         class="langues"
         id="choix-langue"
@@ -47,10 +47,10 @@
         <span class="theme-toggle-icon" aria-hidden="true">🌙</span>
       </button>
     </div>
-  
+
     <!-- Navigation and search -->
     <div class="recherche-menu">
-  
+
       <div class="navigation-mobile">
       <button class="menu-bouton" type="button" aria-expanded="true">
         <span class="visually-hidden">Menu</span>
@@ -68,7 +68,7 @@
           </ul>
         </nav>
     </div>
-  
+
       <form
         class="recherche"
         action="recherche.html"
@@ -78,19 +78,19 @@
         <label for="recherche-entete">
           Rechercher un produit
         </label>
-  
+
         <input
           id="recherche-entete"
           name="q"
           type="search"
           placeholder="Ex. tensiomètre"
         >
-  
+
         <button type="submit">
           Rechercher
         </button>
       </form>
-  
+
     </div>
   </header>
 

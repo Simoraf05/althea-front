@@ -1,36 +1,20 @@
-# Tests JavaScript · Jour 3
+# Vérifications JavaScript · Althea Systems
 
-## Tests automatiques
+En mode développement (`npm run dev`), ouvrir `categorie.html?tests`. Le module de tests est importé à la demande uniquement en développement et n’est pas inclus dans le site construit.
 
-La page `categorie.html?tests` lance les tests des fonctions pures et affiche le résultat dans la page et dans la console.
+La suite couvre : chargement et forme des produits; formatage des prix; listes blanches pour catégories, tris et nombres; normalisation; distance de Levenshtein et quatre rangs de correspondance; requêtes `otoscope`, `stetoscope`, `oxy` et `iomet`; tris prix/nouveauté/disponibilité; filtres de prix et de stock; nom, e-mail, règles et confirmation du mot de passe; rendu du texte XSS comme texte; et liste blanche des clés de stockage local.
 
-| Test | Attendu | Résultat |
-|---|---|---|
-| Formater 89,9 € | `89,90 €` | OK |
-| Formater 24 € | `24,00 €` | OK |
-| Produit prioritaire disponible | En tête | OK |
-| Produits épuisés | En fin de liste | OK |
-| Produit à la fois prioritaire et épuisé | En fin de liste | OK |
-| Tri | Ne modifie pas le tableau source | OK |
-| Tri par prix | Les produits épuisés restent à la fin | OK |
-| Valeur de tri inconnue | Recommandé par défaut, sans erreur | OK |
-| Normalisation | ` StéThoscope ` devient `stethoscope` | OK |
-| Prix maximum 50 € + disponibles seulement | 4 produits | OK |
+Le résultat est affiché dans `#statut-tests` et dans la console. Toute modification du résultat nécessite de mettre ce tableau documentaire à jour après vérification.
 
-Résultat attendu : **Tests : 10 / 10 réussis**.
+Dernière exécution locale du Jour 4 : **28 / 28 tests réussis**. Les essais manuels ci-dessous restent à consigner séparément.
 
-## Vérifications manuelles à terminer dans le navigateur
+## Vérifications manuelles de démonstration
 
-| Vérification | Résultat |
-|---|---|
-| Menu clavier à 360 px, fermeture avec Échap et retour du focus | À faire dans un navigateur |
-| Boutons, pastilles et glissement tactile du carrousel | À faire dans un navigateur |
-| Ajout, quantité, suppression et total du panier | À faire dans un navigateur |
-| Persistance après rechargement et synchronisation entre deux onglets | À faire dans un navigateur |
-| Quantités 0, 50 et `abc` sur la fiche produit | À faire dans un navigateur |
-| Avis piégé affiché comme texte et avis de note 50 écarté | À faire dans un navigateur |
-| Recherche sans accent et URL de recherche piégée | À faire dans un navigateur |
-| Console CSP de toutes les pages | À faire dans un navigateur |
-
-Le produit piège du catalogue et le texte piégé des avis restent comme tests permanents. Les données injectées sont affectées à `textContent`; elles ne sont jamais interprétées comme du HTML.
-
+- Réseau lent, `produits.json` absent, JSON mal formé et mode hors ligne : message accessible et bouton « Réessayer ».
+- Recherche avec `prixMax=abc`, catégorie inconnue et tri forgé dans l’adresse.
+- Recherche en saisie continue avec l’adresse mise à jour, sans perte de focus.
+- Formulaires au clavier seul : résumé focalisé et liens vers les champs.
+- Connexion de démonstration : attente, bouton verrouillé, message générique et mot de passe effacé.
+- Application > Stockage local : clés Althea limitées au panier et aux préférences de langue/thème.
+- Toutes les pages en anglais et en arabe, dont arabe RTL à 360 px et 1 280 px.
+- Build et aperçu : `npm run build`, puis `npm run preview`; `?tests` ne lance aucun test dans le build.

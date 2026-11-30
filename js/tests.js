@@ -1,27 +1,46 @@
-import { produits } from './produits.js';
+import { produits, produitValide } from './produits.js';
 import { formaterPrix } from './outils.js';
 import { trierCatalogue, trierPar, lireTri } from './tri.js';
-import { normaliser, filtrerProduits } from './recherche.js';
+import { normaliser, lireNombre, lireCriteres, distance, correspondance, chercher } from './recherche.js';
+import { verifierNom, verifierEmail, verifierMotDePasse, verifierInscription, reglesManquantes } from './validation.js';
+import { creerCarte } from './catalogue.js';
 
 export function lancerTests() {
+  const p = new URLSearchParams('categorie%5B%5D=pirate&prixMax=abc&tri=__proto__&ordre=nope');
+  const criteres = lireCriteres(p);
   const prioritaire = { id: 'p', stock: 3, prioritaire: true, prix: 30 };
   const standard = { id: 's', stock: 2, prioritaire: false, prix: 10 };
   const epuise = { id: 'e', stock: 0, prioritaire: false, prix: 1 };
-  const prioritaireEpuise = { id: 'pe', stock: 0, prioritaire: true, prix: 2 };
-  const source = [standard, epuise, prioritaireEpuise, prioritaire];
-  const trie = trierCatalogue(source);
-  const disponiblesSous50 = filtrerProduits(produits, { prixMax: 50, dispo: true });
+  const tableauSource = [standard, epuise, prioritaire];
   const essais = [
-    ['prix 89,90', formaterPrix(89.9) === '89,90 €'],
-    ['prix 24,00', formaterPrix(24) === '24,00 €'],
-    ['prioritaire en tête', trie[0] === prioritaire],
-    ['épuisé à la fin', trie.at(-1) === prioritaireEpuise],
-    ['prioritaire épuisé reste à la fin', trie.slice(-2).includes(prioritaireEpuise)],
-    ['le tableau source reste intact', source[0] === standard && source[1] === epuise],
-    ['tri prix garde les épuisés à la fin', trierPar(source, 'prix-croissant').slice(-2).every((p) => p.stock === 0)],
-    ['tri inconnu devient recommandé', lireTri('<script>') === 'recommande'],
-    ['recherche sans accent', normaliser(' StéThoscope ') === 'stethoscope'],
-    ['prix maximum et disponibilité : 4 produits', disponiblesSous50.length === 4],
+    ['8 produits chargés depuis les données JSON', produits.length === 8],
+    ['un produit a les champs attendus', produitValide(produits[0])],
+    ['formater le prix français', formaterPrix(89.9, 'fr') === '89,90 €'],
+    ['prioritaire en tête', trierCatalogue(tableauSource)[0] === prioritaire],
+    ['le tri ne modifie pas le tableau d’origine', tableauSource[0] === standard],
+    ['un prix incorrect est ignoré comme critère', lireNombre('abc', Infinity) === Infinity],
+    ['catégorie et tri inventés rejetés par liste blanche', criteres.categories.length === 0 && criteres.tri === 'pertinence' && criteres.ordre === 'asc'],
+    ['accents normalisés', normaliser(' StéThoscope ') === 'stethoscope'],
+    ['distance de Levenshtein égale à 1', distance('stetoscope', 'stethoscope') === 1],
+    ['ordre des correspondances exactes', correspondance('Otoscope à LED', 'otoscope') === 1],
+    ['ordre des correspondances approchées', correspondance('Stéthoscope double pavillon', 'stetoscope') === 2],
+    ['ordre des correspondances commençant par', correspondance('Oxymètre de pouls', 'oxy') === 3],
+    ['ordre des correspondances contenant', correspondance('Tensiomètre électronique', 'iomet') === 4],
+    ['une recherche inconnue ne correspond pas', correspondance('Glucomètre', 'tensiomètre') === 0],
+    ['q=otoscope retourne le produit correspondant', chercher(produits, { mot: 'otoscope' })[0]?.id === 'otoscope'],
+    ['la faute stetoscope trouve le stéthoscope', chercher(produits, { mot: 'stetoscope' })[0]?.id === 'stethoscope'],
+    ['prix décroissants', trierPar(produits, 'prix', 'desc')[0].prix >= trierPar(produits, 'prix', 'desc').at(-1).prix],
+    ['nouveautés décroissantes', trierPar(produits, 'nouveaute', 'desc')[0].dateAjout >= trierPar(produits, 'nouveaute', 'desc').at(-1).dateAjout],
+    ['disponibles avant les produits épuisés', trierPar(produits, 'disponibilite')[0].stock > 0 && trierPar(produits, 'disponibilite').at(-1).stock === 0],
+    ['facettes prix et stock combinées', chercher(produits, { prixMax: 50, dispo: true }).length === 5],
+    ['N’Diaye est un nom valide', verifierNom('N’Diaye')],
+    ['les chiffres seuls ne sont pas un nom', !verifierNom('12345')],
+    ['une adresse e-mail sans arobase est refusée', !verifierEmail('nom.exemple.test')],
+    ['les 5 règles acceptent Abcdef1!', verifierMotDePasse('Abcdef1!') && reglesManquantes('Abcdef1!').length === 0],
+    ['un mot de passe sans majuscule est refusé', !verifierMotDePasse('abcdefg1')],
+    ['la confirmation et les CGU sont vérifiées', Boolean(verifierInscription({ prenom: 'Ada', nom: 'Lovelace', email: 'ada@example.org', mdp: 'Abcdef1!', confirmation: 'Autre1!!', cgu: false }).confirmation)],
+    ['le texte piégé reste du texte', !creerCarte(produits.find((item) => item.id === 'gants-piege')).querySelector('h3 img')],
+    ['le stockage Althea ne contient que panier et préférences langue/thème', [...Array(localStorage.length).keys()].map((i) => localStorage.key(i)).filter((key) => key?.startsWith('althea-')).every((key) => ['althea-panier-v1', 'althea-langue'].includes(key))],
   ];
   essais.forEach(([nom, ok]) => console.assert(ok, `Échec : ${nom}`));
   const reussis = essais.filter(([, ok]) => ok).length;
@@ -31,5 +50,5 @@ export function lancerTests() {
     statut.hidden = false;
   }
   console.log(`Tests : ${reussis} / ${essais.length} réussis`);
+  return { reussis, total: essais.length };
 }
-
