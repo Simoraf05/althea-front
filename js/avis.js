@@ -1,9 +1,22 @@
+import { t } from './langue.js';
+
 const element = (nom, classe, texte) => {
   const noeud = document.createElement(nom);
   if (classe) noeud.className = classe;
   if (texte !== undefined) noeud.textContent = texte;
   return noeud;
 };
+
+export function creerCarteAvis({ auteur, note, texte }) {
+  const ligne = element('li', 'avis-carte');
+  const nom = element('strong', 'avis-auteur', t(auteur));
+  const etoiles = element('span', 'avis-etoiles', '★'.repeat(note));
+  etoiles.setAttribute('aria-hidden', 'true');
+  const noteAccess = element('span', 'visually-hidden', t('Note {n} sur 5', { n: note }));
+  const contenu = element('p', 'avis-texte', t(texte));
+  ligne.append(nom, etoiles, noteAccess, contenu);
+  return ligne;
+}
 
 export async function chargerAvis() {
   const fiche = document.querySelector('.fiche');
@@ -20,24 +33,15 @@ export async function chargerAvis() {
       && Number.isInteger(avisClient.note) && avisClient.note >= 1 && avisClient.note <= 5
       && typeof avisClient.auteur === 'string' && typeof avisClient.texte === 'string');
     liste.replaceChildren();
-    avis.forEach(({ auteur, note, texte }) => {
-      const ligne = element('li', 'avis-carte');
-      const nom = element('strong', 'avis-auteur', auteur);
-      const etoiles = element('span', 'avis-etoiles', '★'.repeat(note));
-      etoiles.setAttribute('aria-hidden', 'true');
-      const noteAccess = element('span', 'visually-hidden', `${note} sur 5`);
-      const contenu = element('p', 'avis-texte', texte);
-      ligne.append(nom, etoiles, noteAccess, contenu);
-      liste.append(ligne);
-    });
+    avis.forEach((avisClient) => liste.append(creerCarteAvis(avisClient)));
     const moyenne = avis.length ? avis.reduce((total, avisClient) => total + avisClient.note, 0) / avis.length : 0;
     etat.textContent = avis.length
-      ? `${avis.length} avis · note moyenne ${moyenne.toFixed(1).replace('.', ',')} sur 5.`
-      : 'Aucun avis pour le moment.';
+      ? t('{n} avis · note moyenne {m} sur 5.', { n: avis.length, m: moyenne.toFixed(1).replace('.', ',') })
+      : t('Aucun avis pour le moment.');
   } catch (erreur) {
     console.error('Chargement des avis impossible.', erreur);
     liste.replaceChildren();
-    etat.textContent = 'Les avis ne sont pas disponibles pour le moment.';
+    etat.textContent = t('Les avis ne sont pas disponibles pour le moment.');
   }
 }
 
