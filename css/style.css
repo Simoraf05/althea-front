@@ -303,7 +303,8 @@ main > h1 + section {
 }
 
 .menu a:hover,
-.menu a[aria-current="page"] {
+.menu a[aria-current="page"],
+.menu a[aria-current="location"] {
   color: var(--couleur-primaire-fonce);
   background: var(--couleur-primaire-pale);
 }
