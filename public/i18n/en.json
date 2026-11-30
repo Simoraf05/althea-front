@@ -250,5 +250,9 @@
   "Test sécurité": "Security test",
   "Note {n} sur 5": "{n} out of 5",
   "nombre-produits.one": "{n} product",
-  "nombre-produits.other": "{n} products"
+  "nombre-produits.other": "{n} products",
+  "Produit introuvable": "Product not found",
+  "Ce produit est introuvable.": "This product could not be found.",
+  "Produit introuvable · Althea Systems": "Product not found · Althea Systems",
+  "Aucun avis pour un produit inconnu.": "No reviews to show for an unknown product."
 }

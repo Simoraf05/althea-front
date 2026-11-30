@@ -247,5 +247,9 @@
   "TB-S": "TB-S",
   "TB-G": "TB-G",
   "nombre-produits.one": "{n} produit",
-  "nombre-produits.other": "{n} produits"
+  "nombre-produits.other": "{n} produits",
+  "Produit introuvable": "Produit introuvable",
+  "Ce produit est introuvable.": "Ce produit est introuvable.",
+  "Produit introuvable · Althea Systems": "Produit introuvable · Althea Systems",
+  "Aucun avis pour un produit inconnu.": "Aucun avis pour un produit inconnu."
 }

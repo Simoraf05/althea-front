@@ -254,5 +254,9 @@
   "nombre-produits.two": "{n} منتجان",
   "nombre-produits.few": "{n} منتجات",
   "nombre-produits.many": "{n} منتجًا",
-  "nombre-produits.other": "{n} منتج"
+  "nombre-produits.other": "{n} منتج",
+  "Produit introuvable": "المنتج غير موجود",
+  "Ce produit est introuvable.": "تعذر العثور على هذا المنتج.",
+  "Produit introuvable · Althea Systems": "المنتج غير موجود · ألتيا سيستمز",
+  "Aucun avis pour un produit inconnu.": "لا توجد تقييمات لمنتج غير معروف."
 }
