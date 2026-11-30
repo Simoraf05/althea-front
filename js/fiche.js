@@ -9,17 +9,26 @@ export function initialiserFiche() {
   if (!fiche) return false;
   const parametre = new URLSearchParams(location.search).get('id');
   const produit = trouverProduit(parametre || fiche.dataset.id);
+  const titre = fiche.querySelector('h1') || document.createElement('h1');
+  const filAriane = document.querySelector('.ariane li:last-child a');
   if (!produit) {
     fiche.dataset.id = '';
+    titre.textContent = t('Produit introuvable');
     const message = document.createElement('p');
     message.className = 'alerte-site';
     message.setAttribute('role', 'alert');
-    message.textContent = 'Ce produit est introuvable.';
-    fiche.replaceChildren(message);
+    message.textContent = t('Ce produit est introuvable.');
+    fiche.replaceChildren(titre, message);
+    if (filAriane) filAriane.textContent = t('Produit introuvable');
+    document.title = t('Produit introuvable · Althea Systems');
+    const etatAvis = document.querySelector('#etat-avis');
+    if (etatAvis) etatAvis.textContent = t('Aucun avis pour un produit inconnu.');
+    document.querySelector('#liste-avis')?.replaceChildren();
     return false;
   }
   fiche.dataset.id = produit.id;
-  const titre = fiche.querySelector('h1');
+  if (filAriane) filAriane.textContent = t(produit.nom);
+  document.title = `${t(produit.nom)} · Althea Systems`;
   const prix = fiche.querySelector('.achat .prix');
   const stock = fiche.querySelector('.achat .stock');
   const photo = fiche.querySelector('.galerie img');

@@ -66,7 +66,7 @@
   "regle-special": "رمز خاص واحد",
   "fait": "مكتمل",
   "manquant": "غير مكتمل",
-  "mdp-manque": "المطلوب: {regles}.",
+  "mdp-manque": "المفقود: {regles}.",
   "message-attente": "جارٍ التحقق…",
   "chargement": "جارٍ تحميل الكتالوج…",
   "erreur-reseau": "تعذر الاتصال. تحقق من الشبكة وحاول مجددًا.",
@@ -254,5 +254,16 @@
   "nombre-produits.two": "{n} منتجان",
   "nombre-produits.few": "{n} منتجات",
   "nombre-produits.many": "{n} منتجًا",
-  "nombre-produits.other": "{n} منتج"
+  "nombre-produits.other": "{n} منتج",
+  "Produit introuvable": "المنتج غير موجود",
+  "Ce produit est introuvable.": "تعذر العثور على هذا المنتج.",
+  "Produit introuvable · Althea Systems": "المنتج غير موجود · ألتيا سيستمز",
+  "Aucun avis pour un produit inconnu.": "لا توجد تقييمات لمنتج غير معروف.",
+  "mdp-regle-longueur": "8 أحرف على الأقل",
+  "mdp-regle-majuscule": "حرف كبير",
+  "mdp-regle-minuscule": "حرف صغير",
+  "mdp-regle-chiffre": "رقم",
+  "mdp-regle-special": "رمز خاص",
+  "message-creation": "جارٍ إنشاء حساب تجريبي…",
+  "inscription-simulation-ok": "اكتمل التسجيل التجريبي. لم يتم إنشاء حساب حقيقي."
 }

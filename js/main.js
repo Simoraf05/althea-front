@@ -61,17 +61,20 @@ async function initialiserPages() {
       history.replaceState(null, '', `${location.pathname}?${paramsActuels.toString()}${location.hash}`);
       rafraichir();
     });
-    liste.addEventListener('click', (event) => {
+    rafraichir();
+  }
+
+  document.querySelectorAll('#liste-produits, #resultats-produits').forEach((conteneur) => {
+    conteneur.addEventListener('click', (event) => {
       const bouton = event.target.closest('button[data-id]');
-      if (!bouton || bouton.disabled) return;
+      if (!bouton || bouton.disabled || !conteneur.contains(bouton)) return;
       if (ajouter(bouton.dataset.id)) {
         mettreAJourIcone();
         bouton.textContent = t('Ajouté au panier');
         window.setTimeout(() => { if (bouton.isConnected) bouton.textContent = t('Ajouter au panier'); }, 1200);
       }
     });
-    rafraichir();
-  }
+  });
 
   window.addEventListener('storage', (event) => {
     if (event.key !== CLE && event.key !== null) return;
@@ -128,7 +131,7 @@ async function demarrer() {
   }
   const zone = document.querySelector('#liste-produits, #resultats-produits, .fiche, #lignes-panier')
     || document.querySelector('#contenu');
-  document.querySelectorAll('.alerte-site').forEach((element) => element.remove());
+  document.querySelectorAll('.alerte-site:not(#message-connexion)').forEach((element) => element.remove());
   const finChargement = montrerChargement(zone);
   try {
     await chargerProduits();

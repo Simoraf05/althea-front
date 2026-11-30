@@ -66,7 +66,7 @@
   "regle-special": "Un caractère spécial",
   "fait": "respectée",
   "manquant": "à compléter",
-  "mdp-manque": "À compléter : {regles}.",
+  "mdp-manque": "Il manque : {regles}.",
   "message-attente": "Vérification en cours…",
   "chargement": "Chargement du catalogue…",
   "erreur-reseau": "Connexion impossible. Vérifiez le réseau et réessayez.",
@@ -247,5 +247,16 @@
   "TB-S": "TB-S",
   "TB-G": "TB-G",
   "nombre-produits.one": "{n} produit",
-  "nombre-produits.other": "{n} produits"
+  "nombre-produits.other": "{n} produits",
+  "Produit introuvable": "Produit introuvable",
+  "Ce produit est introuvable.": "Ce produit est introuvable.",
+  "Produit introuvable · Althea Systems": "Produit introuvable · Althea Systems",
+  "Aucun avis pour un produit inconnu.": "Aucun avis pour un produit inconnu.",
+  "mdp-regle-longueur": "au moins 8 caractères",
+  "mdp-regle-majuscule": "une majuscule",
+  "mdp-regle-minuscule": "une minuscule",
+  "mdp-regle-chiffre": "un chiffre",
+  "mdp-regle-special": "un caractère spécial",
+  "message-creation": "Création du compte de démonstration…",
+  "inscription-simulation-ok": "Inscription terminée en mode démonstration. Aucun compte réel n’a été créé."
 }
