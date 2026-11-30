@@ -76,8 +76,8 @@
   "reessayer": "Réessayer",
   "aucun": "Aucun produit ne correspond à ces critères.",
   "pertinence": "Pertinence",
-  "recherche-rang": "Résultats pour « {q} » : {n} produit(s)",
-  "recherche-vide": "Résultats : {n} produit(s)",
+  "recherche-rang": "Résultats pour « {q} » : {n}",
+  "recherche-vide": "Tous les produits : {n}",
   "En stock": "En stock",
   "En rupture de stock": "En rupture de stock",
   "Ajouter au panier": "Ajouter au panier",
@@ -245,5 +245,7 @@
   "32–52 cm": "32–52 cm",
   "TB-P": "TB-P",
   "TB-S": "TB-S",
-  "TB-G": "TB-G"
+  "TB-G": "TB-G",
+  "nombre-produits.one": "{n} produit",
+  "nombre-produits.other": "{n} produits"
 }

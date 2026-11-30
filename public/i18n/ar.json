@@ -76,8 +76,8 @@
   "reessayer": "أعد المحاولة",
   "aucun": "لا توجد منتجات تطابق عوامل التصفية.",
   "pertinence": "الأكثر صلة",
-  "recherche-rang": "النتائج عن «{q}»: عدد المنتجات {n}",
-  "recherche-vide": "عدد النتائج: {n}",
+  "recherche-rang": "نتائج البحث عن «{q}»: {n}",
+  "recherche-vide": "جميع المنتجات: {n}",
   "En stock": "متوفر",
   "En rupture de stock": "نفد المخزون",
   "Ajouter au panier": "أضف إلى السلة",
@@ -248,5 +248,11 @@
   "Lecture facile et mise en route rapide.": "سهل القراءة وسريع الإعداد.",
   "Appareil pratique pour le suivi à domicile.": "جهاز عملي للمتابعة في المنزل.",
   "Test sécurité": "اختبار أمان",
-  "Note {n} sur 5": "{n} من 5"
+  "Note {n} sur 5": "{n} من 5",
+  "nombre-produits.zero": "{n} منتجات",
+  "nombre-produits.one": "{n} منتج",
+  "nombre-produits.two": "{n} منتجان",
+  "nombre-produits.few": "{n} منتجات",
+  "nombre-produits.many": "{n} منتجًا",
+  "nombre-produits.other": "{n} منتج"
 }

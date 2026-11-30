@@ -2,7 +2,7 @@ import { produits } from './produits.js';
 import { afficherCatalogue } from './catalogue.js';
 import { lireTri, lireOrdre, trierPar } from './tri.js';
 import { attendre } from './outils.js';
-import { t } from './langue.js';
+import { t, tn } from './langue.js';
 
 const CATEGORIES = ['diagnostic', 'soins', 'mobilier', 'consommables'];
 export const normaliser = (texte = '') => String(texte).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
@@ -66,8 +66,8 @@ export function chercher(liste, criteres = {}) {
     const texteCarac = normaliser((produit.caracteristiques || []).join(' '));
     const rangNom = q ? correspondance(nom, q) : 4;
     const rangDescription = q ? correspondance(texteDescription, q) : 4;
-    const rang = Math.min(rangNom, rangDescription);
-    return { produit, index, rang, nom, texteDescription, texteCarac };
+    const rang = Math.min(rangNom || Infinity, rangDescription || Infinity);
+    return { produit, index, rang: Number.isFinite(rang) ? rang : 0, nom, texteDescription, texteCarac };
   }).filter(({ produit, rang, texteDescription, texteCarac }) =>
     (!q || rang > 0) && (!desc || texteDescription.includes(desc))
     && (!caract || texteCarac.includes(caract))
@@ -111,9 +111,10 @@ export function initialiserRecherche() {
     afficherCatalogue(liste, resultats);
     const vide = document.querySelector('#aucun-resultat');
     if (vide) vide.hidden = resultats.length > 0;
+    const compteProduits = tn('nombre-produits', resultats.length);
     titre.textContent = crit.mot
-      ? t('recherche-rang', { q: crit.mot, n: resultats.length })
-      : t('recherche-vide', { n: resultats.length });
+      ? t('recherche-rang', { q: crit.mot, n: compteProduits })
+      : t('recherche-vide', { n: compteProduits });
     if (performance.now() - debut > 100) console.warn('La recherche avancée dépasse 100 ms.');
   };
   dessiner(criteresInitiaux);

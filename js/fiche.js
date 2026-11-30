@@ -6,16 +6,17 @@ import { t } from './langue.js';
 
 export function initialiserFiche() {
   const fiche = document.querySelector('.fiche');
-  if (!fiche) return;
+  if (!fiche) return false;
   const parametre = new URLSearchParams(location.search).get('id');
   const produit = trouverProduit(parametre || fiche.dataset.id);
   if (!produit) {
+    fiche.dataset.id = '';
     const message = document.createElement('p');
     message.className = 'alerte-site';
     message.setAttribute('role', 'alert');
     message.textContent = 'Ce produit est introuvable.';
     fiche.replaceChildren(message);
-    return;
+    return false;
   }
   fiche.dataset.id = produit.id;
   const titre = fiche.querySelector('h1');
@@ -31,7 +32,7 @@ export function initialiserFiche() {
   const champ = formulaire?.querySelector('input[name="quantite"]');
   const bouton = formulaire?.querySelector('button[type="submit"]');
   const message = fiche.querySelector('.message-achat');
-  if (!formulaire || !champ || !bouton || !message) return;
+  if (!formulaire || !champ || !bouton || !message) return true;
   const epuise = produit.stock <= 0;
   champ.disabled = epuise;
   bouton.disabled = epuise;
@@ -61,5 +62,5 @@ export function initialiserFiche() {
     mettreAJourIcone();
     message.textContent = t('{n} × {nom} ajouté(s) au panier.', { n: ajoutees, nom: t(produit.nom) });
   });
+  return true;
 }
-

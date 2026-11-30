@@ -20,8 +20,7 @@ let interfacesInitialisees = false;
 async function initialiserPages() {
   initialiserPanier();
   initialiserCarrousel();
-  initialiserFiche();
-  chargerAvis();
+  if (initialiserFiche()) chargerAvis();
   initialiserRecherche();
   initialiserVuePanier();
   mettreAJourIcone();

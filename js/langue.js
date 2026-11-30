@@ -37,8 +37,11 @@ export const t = (cle, valeurs = {}) => {
   for (const [nom, valeur] of Object.entries(valeurs)) texte = texte.replaceAll(`{${nom}}`, String(valeur));
   return texte;
 };
-export const tn = (cle, nombre) => new Intl.PluralRules(locale()).select(nombre) === 'one'
-  ? t(`${cle}.one`, { n: nombre }) : t(`${cle}.other`, { n: nombre });
+export const tn = (cle, nombre) => {
+  const forme = new Intl.PluralRules(locale()).select(nombre);
+  const cleForme = `${cle}.${forme}`;
+  return t(dictionnaire[cleForme] ? cleForme : `${cle}.other`, { n: nombre });
+};
 
 function appliquerTraductions() {
   const normaliserCle = (texte) => texte.replace(/\s+/g, ' ').trim();

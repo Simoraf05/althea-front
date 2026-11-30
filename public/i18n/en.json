@@ -76,8 +76,8 @@
   "reessayer": "Try again",
   "aucun": "No products match these filters.",
   "pertinence": "Relevance",
-  "recherche-rang": "Results for “{q}”: {n} product(s)",
-  "recherche-vide": "Results: {n} product(s)",
+  "recherche-rang": "Results for “{q}”: {n}",
+  "recherche-vide": "All products: {n}",
   "En stock": "In stock",
   "En rupture de stock": "Out of stock",
   "Ajouter au panier": "Add to cart",
@@ -248,5 +248,7 @@
   "Lecture facile et mise en route rapide.": "Easy to read and quick to set up.",
   "Appareil pratique pour le suivi à domicile.": "A practical device for home monitoring.",
   "Test sécurité": "Security test",
-  "Note {n} sur 5": "{n} out of 5"
+  "Note {n} sur 5": "{n} out of 5",
+  "nombre-produits.one": "{n} product",
+  "nombre-produits.other": "{n} products"
 }
