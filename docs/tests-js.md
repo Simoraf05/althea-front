@@ -70,3 +70,16 @@ Les données et les avis viennent du dossier fourni par le cours. Les prix et st
 La suite du TP 4 n’est pas encore réalisée : formulaires JavaScript, langues, Vite et rendu final.
 
 Contrôle du 30 novembre : 24 tests réussis, sept pages sans débordement à 360 px, images chargées, recherche et panier persistants vérifiés, quatre types d’erreur JSON vérifiés. Live Server injecte un script de rechargement automatique que la CSP bloque ; cela n’empêche pas le fonctionnement du site.
+
+## Corrections après le retour reçu
+
+Contrôle du 30 novembre 2026 :
+
+- `recherche.html?q=otoscope` affiche « 1 produit ».
+- Sans mot-clé, ou avec des espaces seulement, le titre commence par « Tous les produits ».
+- `produit.html?id=inconnu` n’envoie aucune requête vers les avis et masque leur section.
+- La fiche valide affiche toujours ses trois avis acceptés.
+- `initialiserPagePanier` remplit le panier : deux oxymètres donnent 69,00 €.
+- Les 24 tests existants passent, sans erreur JavaScript.
+
+Les résultats HTML officiels des formulaires sont dans [intersession.md](intersession.md).

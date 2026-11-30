@@ -1,0 +1,105 @@
+{
+  "date": "2026-11-30",
+  "revision": "345b0c9",
+  "service": "https://validator.w3.org/nu/",
+  "rapports": {
+    "connexion": {
+      "version": "26.11.28",
+      "messages": [
+        {
+          "type": "info",
+          "lastLine": 12,
+          "lastColumn": 52,
+          "firstColumn": 5,
+          "subType": "warning",
+          "message": "Resource violates Content Security Policy (meta tag): external stylesheet “css/variables.css” blocked by “style-src” directive.",
+          "extract": "svg\">\n    <link rel=\"stylesheet\" href=\"css/variables.css\">\n    <",
+          "hiliteStart": 10,
+          "hiliteLength": 48
+        },
+        {
+          "type": "info",
+          "lastLine": 13,
+          "lastColumn": 48,
+          "firstColumn": 5,
+          "subType": "warning",
+          "message": "Resource violates Content Security Policy (meta tag): external stylesheet “css/style.css” blocked by “style-src” directive.",
+          "extract": "css\">\n    <link rel=\"stylesheet\" href=\"css/style.css\">\n    <",
+          "hiliteStart": 10,
+          "hiliteLength": 44
+        },
+        {
+          "type": "info",
+          "lastLine": 14,
+          "lastColumn": 43,
+          "firstColumn": 5,
+          "subType": "warning",
+          "message": "Resource violates Content Security Policy (meta tag): external script “js/main.js” blocked by “script-src” directive.",
+          "extract": "css\">\n    <script type=\"module\" src=\"js/main.js\"></scri",
+          "hiliteStart": 10,
+          "hiliteLength": 39
+        },
+        {
+          "type": "info",
+          "lastLine": 19,
+          "lastColumn": 118,
+          "firstColumn": 41,
+          "subType": "warning",
+          "message": "Resource violates Content Security Policy (meta tag): image “img/logo.svg” blocked by “img-src” directive.",
+          "extract": "dex.html\"><img src=\"img/logo.svg\" alt=\"Althea Systems, accueil\" width=\"240\" height=\"60\"></a>\n ",
+          "hiliteStart": 10,
+          "hiliteLength": 78
+        }
+      ]
+    },
+    "inscription": {
+      "version": "26.11.28",
+      "messages": [
+        {
+          "type": "info",
+          "lastLine": 12,
+          "lastColumn": 52,
+          "firstColumn": 5,
+          "subType": "warning",
+          "message": "Resource violates Content Security Policy (meta tag): external stylesheet “css/variables.css” blocked by “style-src” directive.",
+          "extract": "svg\">\n    <link rel=\"stylesheet\" href=\"css/variables.css\">\n    <",
+          "hiliteStart": 10,
+          "hiliteLength": 48
+        },
+        {
+          "type": "info",
+          "lastLine": 13,
+          "lastColumn": 48,
+          "firstColumn": 5,
+          "subType": "warning",
+          "message": "Resource violates Content Security Policy (meta tag): external stylesheet “css/style.css” blocked by “style-src” directive.",
+          "extract": "css\">\n    <link rel=\"stylesheet\" href=\"css/style.css\">\n    <",
+          "hiliteStart": 10,
+          "hiliteLength": 44
+        },
+        {
+          "type": "info",
+          "lastLine": 14,
+          "lastColumn": 43,
+          "firstColumn": 5,
+          "subType": "warning",
+          "message": "Resource violates Content Security Policy (meta tag): external script “js/main.js” blocked by “script-src” directive.",
+          "extract": "css\">\n    <script type=\"module\" src=\"js/main.js\"></scri",
+          "hiliteStart": 10,
+          "hiliteLength": 39
+        },
+        {
+          "type": "info",
+          "lastLine": 19,
+          "lastColumn": 118,
+          "firstColumn": 41,
+          "subType": "warning",
+          "message": "Resource violates Content Security Policy (meta tag): image “img/logo.svg” blocked by “img-src” directive.",
+          "extract": "dex.html\"><img src=\"img/logo.svg\" alt=\"Althea Systems, accueil\" width=\"240\" height=\"60\"></a>\n ",
+          "hiliteStart": 10,
+          "hiliteLength": 78
+        }
+      ]
+    }
+  }
+}
