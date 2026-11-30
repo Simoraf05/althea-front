@@ -1,3 +1,4 @@
+import { t } from './langue.js';
 import { panier, changerQuantite, supprimer, calculerTotal, stockageDisponible } from './panier.js';
 import { trouverProduit } from './produits.js';
 import { formaterPrix } from './outils.js';
@@ -15,12 +16,12 @@ export function afficherPanier() {
     ligne.className = 'ligne-panier';
     ligne.dataset.id = id;
     const nom = document.createElement('h2');
-    nom.textContent = produit.nom;
+    nom.textContent = t(produit.nom);
     const prix = document.createElement('p');
-    prix.textContent = `Prix unitaire : ${formaterPrix(produit.prix)}`;
+    prix.textContent = t('prix-unitaire', { prix: formaterPrix(produit.prix) });
     const label = document.createElement('label');
     label.htmlFor = `quantite-${id}`;
-    label.textContent = `Quantité pour ${produit.nom}`;
+    label.textContent = t('quantite-pour', { nom: t(produit.nom) });
     const champ = document.createElement('input');
     champ.id = `quantite-${id}`;
     champ.type = 'number';
@@ -29,12 +30,12 @@ export function afficherPanier() {
     champ.step = '1';
     champ.value = String(quantite);
     const sousTotal = document.createElement('p');
-    sousTotal.textContent = `Sous-total : ${formaterPrix(Math.round(produit.prix * 100) * quantite / 100)}`;
+    sousTotal.textContent = t('sous-total', { prix: formaterPrix(Math.round(produit.prix * 100) * quantite / 100) });
     const bouton = document.createElement('button');
     bouton.type = 'button';
     bouton.className = 'btn';
-    bouton.textContent = 'Supprimer';
-    bouton.setAttribute('aria-label', `Supprimer ${produit.nom}`);
+    bouton.textContent = t("Supprimer");
+    bouton.setAttribute('aria-label', t('supprimer-produit', { nom: t(produit.nom) }));
     ligne.append(nom, prix, label, champ, sousTotal, bouton);
     liste.append(ligne);
   });
@@ -52,20 +53,20 @@ export function initialiserPagePanier() {
   const liste = document.querySelector('#lignes-panier');
   if (!liste) return;
   const message = document.querySelector('#message-panier');
-  if (!stockageDisponible()) message.textContent = 'Le stockage est indisponible : le panier ne sera pas conservé après fermeture.';
+  if (!stockageDisponible()) message.textContent = t("Le stockage est indisponible : le panier ne sera pas conservé après fermeture.");
   liste.addEventListener('change', (event) => {
     if (!event.target.matches('input')) return;
     const champ = event.target;
     const id = champ.closest('li').dataset.id;
     const quantite = champ.value.trim() === '' ? NaN : Number(champ.value);
     if (!changerQuantite(id, quantite)) {
-      message.textContent = 'Saisissez un entier entre 0 et 99 (0 retire le produit).';
+      message.textContent = t("Saisissez un entier entre 0 et 99 (0 retire le produit).");
       champ.value = String(panier.find((ligne) => ligne.id === id).quantite);
       champ.focus();
       return;
     }
     afficherPanier();
-    message.textContent = quantite <= 0 ? 'Produit retiré du panier.' : 'Quantité mise à jour.';
+    message.textContent = quantite <= 0 ? t("Produit retiré du panier.") : t("Quantité mise à jour.");
     const nouveauChamp = document.getElementById(`quantite-${id}`);
     if (nouveauChamp) nouveauChamp.focus();
     else document.querySelector('#titre-panier').focus();
@@ -75,7 +76,7 @@ export function initialiserPagePanier() {
     if (!bouton || !liste.contains(bouton)) return;
     supprimer(bouton.closest('li').dataset.id);
     afficherPanier();
-    message.textContent = 'Produit supprimé du panier.';
+    message.textContent = t("Produit supprimé du panier.");
     document.querySelector('#titre-panier').focus();
   });
   afficherPanier();

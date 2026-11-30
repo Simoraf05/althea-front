@@ -1,5 +1,5 @@
 import { trouverProduit } from './produits.js';
-
+import { t, locale } from './langue.js';
 export async function chargerAvis() {
   const liste = document.querySelector('#liste-avis');
   if (!liste) return;
@@ -29,15 +29,15 @@ export async function chargerAvis() {
       etoiles.textContent = ` ${'★'.repeat(note)}${'☆'.repeat(5 - note)} `;
       const annonce = document.createElement('span');
       annonce.className = 'visually-hidden';
-      annonce.textContent = ` ${note} sur 5`;
+      annonce.textContent = t('note', { note });
       const commentaire = document.createElement('p');
       commentaire.textContent = texte;
       ligne.append(nom, etoiles, annonce, commentaire);
       liste.append(ligne);
     });
     const moyenne = avis.reduce((somme, avis) => somme + avis.note, 0) / avis.length;
-    etat.textContent = avis.length ? `${avis.length} avis — note moyenne : ${moyenne.toFixed(1).replace('.', ',')} sur 5.` : 'Aucun avis pour ce produit.';
+    etat.textContent = avis.length ? t('moyenne', { n: avis.length, note: new Intl.NumberFormat(locale(), { maximumFractionDigits: 1, minimumFractionDigits: 1 }).format(moyenne) }) : t("Aucun avis pour ce produit.");
   } catch {
-    etat.textContent = 'Les avis ne sont pas disponibles pour le moment.';
+    etat.textContent = t("Les avis ne sont pas disponibles pour le moment.");
   }
 }

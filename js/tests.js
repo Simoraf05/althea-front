@@ -1,3 +1,4 @@
+import { choisirLangue } from './langue.js';
 import { verifierNom, verifierEmail, verifierMotDePasse, verifierInscription } from './validation.js';
 import { formaterPrix } from './outils.js';
 import { trierCatalogue, trierPar, lireTri } from './tri.js';
@@ -61,6 +62,10 @@ export function lancerTests() {
     ['nom avec chiffres refusé', verifierNom('12345') === 'erreur-nom'],
     ['confirmation différente', Boolean(verifierInscription({ prenom: 'Ryan', nom: 'Mambou', email: 'a@b.fr', mdp: 'Abcdef1!', confirmation: 'autre', cgu: true }).confirmation)],
     ['stockage sans données personnelles', Object.keys(localStorage).every((cle) => ['althea-panier', 'althea-langue'].includes(cle))],
+  );
+  essais.push(
+    ['langue inventée', choisirLangue(new URLSearchParams('lang=xx'), 'en', 'ar') === 'fr'],
+    ['choix conservé', choisirLangue(new URLSearchParams(), 'en', 'fr') === 'en'],
   );
   essais.forEach(([nom, ok]) => console.assert(ok, `Échec : ${nom}`));
   const reussis = essais.filter(([, ok]) => ok).length;

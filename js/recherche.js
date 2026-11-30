@@ -1,3 +1,4 @@
+import { t, tn } from './langue.js';
 import { produits } from './produits.js';
 import { afficherCatalogue, brancherAjouts } from './catalogue.js';
 import { trierCatalogue } from './tri.js';
@@ -82,8 +83,7 @@ export function afficherResultats(criteres) {
   const debut = performance.now();
   const selection = chercher(produits, criteres);
   afficherCatalogue(document.querySelector('#resultats-produits'), selection);
-  const titre = criteres.mot.trim() ? `Résultats pour « ${criteres.mot} »` : 'Tous les produits';
-  document.querySelector('#titre-resultats').textContent = `${titre} : ${selection.length} produit${selection.length > 1 ? 's' : ''}`;
+  document.querySelector('#titre-resultats').textContent = criteres.mot.trim() ? t('resultats-pour', { mot: criteres.mot, nombre: tn('produits', selection.length) }) : t('tous-produits', { nombre: tn('produits', selection.length) });
   document.querySelector('#aucun-resultat').hidden = selection.length !== 0;
   if (performance.now() - debut > 100) console.warn('La recherche dépasse 100 ms.');
 }
@@ -105,6 +105,7 @@ export function initialiserRecherche() {
   form.querySelectorAll('[name="categorie[]"]').forEach((champ) => { champ.checked = c.categories.includes(champ.value); });
   const rafraichir = () => {
     const params = new URLSearchParams(new FormData(form));
+    params.set('lang', document.documentElement.lang);
     history.replaceState(null, '', `${location.pathname}?${params}`);
     afficherResultats(lireCriteres(params));
   };

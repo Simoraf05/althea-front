@@ -6,7 +6,7 @@ export function initialiserCarrousel() {
   const pastilles = [...document.querySelectorAll('.pastilles a')];
   const defiler = (sens) => {
     const reduit = matchMedia('(prefers-reduced-motion: reduce)').matches;
-    zone.scrollBy({ left: sens * zone.clientWidth, behavior: reduit ? 'auto' : 'smooth' });
+    zone.scrollBy({ left: sens * (getComputedStyle(zone).direction === 'rtl' ? -1 : 1) * zone.clientWidth, behavior: reduit ? 'auto' : 'smooth' });
   };
   precedent.addEventListener('click', () => defiler(-1));
   suivant.addEventListener('click', () => defiler(1));

@@ -1,3 +1,4 @@
+import { initialiserLangue } from './langue.js';
 import { initialiserInscription, initialiserConnexion } from './formulaires.js';
 import { chargerProduits } from './produits.js';
 import { montrerChargement, montrerErreurDonnees } from './chargement.js';
@@ -12,6 +13,7 @@ import { initialiserCarrousel } from './carrousel.js';
 import { initialiserCatalogue, initialiserSelections } from './catalogue.js';
 import { mettreAJourIcone } from './icone-panier.js';
 
+await initialiserLangue();
 initialiserMenu();
 initialiserInscription();
 initialiserConnexion();

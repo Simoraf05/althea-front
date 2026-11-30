@@ -14,125 +14,125 @@
     <script type="module" src="js/main.js"></script>
   </head>
   <body>
-    <a class="evitement" href="#contenu">Aller au contenu</a>
+    <a class="evitement" href="#contenu"><span data-i18n="Aller au contenu">Aller au contenu</span></a>
     <header class="entete">
       <a class="logo" href="index.html"><img src="img/logo.svg" alt="Althea Systems, accueil" width="240" height="60"></a>
-      <a class="panier" href="panier.html">Panier <span class="visually-hidden compteur-texte">(0 article)</span></a>
-      <button class="menu-bouton" type="button" aria-expanded="true" aria-controls="menu-principal"><span aria-hidden="true">☰</span> Menu</button>
+      <a class="panier" href="panier.html"><span data-i18n="Panier">Panier</span> <span class="visually-hidden compteur-texte">(0 article)</span></a>
+      <button class="menu-bouton" type="button" aria-expanded="true" aria-controls="menu-principal"><span aria-hidden="true">☰</span> <span data-i18n="Menu">Menu</span></button>
       <form class="recherche" role="search" action="recherche.html" method="get">
-        <label class="visually-hidden" for="q">Rechercher un produit</label>
-        <input id="q" name="q" type="search" placeholder="Quel matériel cherchez-vous ?">
-        <button type="submit">Rechercher</button>
+        <label class="visually-hidden" for="q"><span data-i18n="Rechercher un produit">Rechercher un produit</span></label>
+        <input id="q" name="q" type="search" placeholder="Quel matériel cherchez-vous ?" data-i18n-placeholder="Quel matériel cherchez-vous ?">
+        <button type="submit"><span data-i18n="Rechercher">Rechercher</span></button>
       </form>
-      <nav id="menu-principal" class="menu" aria-label="Menu principal">
+      <nav id="menu-principal" class="menu" aria-label="Menu principal" data-i18n-label="Menu principal">
         <ul class="liste-reset">
           <li>
-            <a href="index.html">Accueil</a>
+            <a href="index.html"><span data-i18n="Accueil">Accueil</span></a>
           </li>
           <li>
-            <a href="categorie.html">Diagnostic</a>
+            <a href="categorie.html"><span data-i18n="Diagnostic">Diagnostic</span></a>
           </li>
           <li>
-            <a href="connexion.html">Se connecter</a>
+            <a href="connexion.html"><span data-i18n="Se connecter">Se connecter</span></a>
           </li>
           <li>
-            <a href="inscription.html">S’inscrire</a>
+            <a href="inscription.html"><span data-i18n="S’inscrire">S’inscrire</span></a>
           </li>
           <li>
-            <a href="cgu.html">CGU</a>
+            <a href="cgu.html"><span data-i18n="CGU">CGU</span></a>
           </li>
           <li>
-            <a href="mentions-legales.html">Mentions légales</a>
+            <a href="mentions-legales.html"><span data-i18n="Mentions légales">Mentions légales</span></a>
           </li>
           <li>
-            <a href="contact.html">Contact</a>
+            <a href="contact.html"><span data-i18n="Contact">Contact</span></a>
           </li>
           <li>
-            <a href="a-propos.html">À propos d’Althea Systems</a>
+            <a href="a-propos.html"><span data-i18n="À propos d’Althea Systems">À propos d’Althea Systems</span></a>
           </li>
         </ul>
         <p class="langues">
-          Langue :
+          <span data-i18n="Langue :">Langue :</span>
           <a href="recherche.html" lang="fr" hreflang="fr" aria-current="true">Français</a>
           <a href="?lang=en" lang="en" hreflang="en">English</a>
           <a href="?lang=ar" lang="ar" hreflang="ar" dir="rtl">العربية</a>
         </p>
         <p class="liens-mobile">
-          <a href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer">LinkedIn<span class="visually-hidden"> (nouvel onglet)</span></a> · <a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer">Instagram<span class="visually-hidden"> (nouvel onglet)</span></a>
+          <a href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer">LinkedIn<span class="visually-hidden"> <span data-i18n="(nouvel onglet)">(nouvel onglet)</span></span></a> · <a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer">Instagram<span class="visually-hidden"> <span data-i18n="(nouvel onglet)">(nouvel onglet)</span></span></a>
         </p>
       </nav>
     </header>
     <main id="contenu" tabindex="-1">
       <div class="intro">
-        <h1>Rechercher un produit</h1>
+        <h1><span data-i18n="Rechercher un produit">Rechercher un produit</span></h1>
         <p>
-          Affinez votre sélection avec les filtres ci-dessous.
+          <span data-i18n="Affinez votre sélection avec les filtres ci-dessous.">Affinez votre sélection avec les filtres ci-dessous.</span>
         </p>
       </div>
       <div class="recherche-avancee">
         <form class="facettes" action="recherche.html" method="get">
-          <h2>Vos critères</h2>
+          <h2><span data-i18n="Vos critères">Vos critères</span></h2>
           <p>
-            <label for="f-nom">Titre du produit</label><input id="f-nom" name="nom" type="search">
+            <label for="f-nom"><span data-i18n="Titre du produit">Titre du produit</span></label><input id="f-nom" name="nom" type="search">
           </p>
           <p>
-            <label for="f-description">Description</label><input id="f-description" name="description" type="search">
+            <label for="f-description"><span data-i18n="Description">Description</span></label><input id="f-description" name="description" type="search">
           </p>
           <p>
-            <label for="f-caracteristique">Caractéristique</label><input id="f-caracteristique" name="caracteristique" type="search">
+            <label for="f-caracteristique"><span data-i18n="Caractéristique">Caractéristique</span></label><input id="f-caracteristique" name="caracteristique" type="search">
           </p>
           <fieldset>
-            <legend>Prix en euros</legend>
+            <legend><span data-i18n="Prix en euros">Prix en euros</span></legend>
             <p>
-              <label for="f-min">Minimum</label><input id="f-min" name="prixMin" type="number" min="0" step="0.01">
+              <label for="f-min"><span data-i18n="Minimum">Minimum</span></label><input id="f-min" name="prixMin" type="number" min="0" step="0.01">
             </p>
             <p>
-              <label for="f-max">Maximum</label><input id="f-max" name="prixMax" type="number" min="0" step="0.01">
+              <label for="f-max"><span data-i18n="Maximum">Maximum</span></label><input id="f-max" name="prixMax" type="number" min="0" step="0.01">
             </p>
           </fieldset>
           <fieldset>
-            <legend>Catégories</legend>
+            <legend><span data-i18n="Catégories">Catégories</span></legend>
             <p class="case">
-              <input id="cat-0" type="checkbox" name="categorie[]" value="diagnostic"><label for="cat-0">Diagnostic</label>
+              <input id="cat-0" type="checkbox" name="categorie[]" value="diagnostic"><label for="cat-0"><span data-i18n="Diagnostic">Diagnostic</span></label>
             </p>
             <p class="case">
-              <input id="cat-1" type="checkbox" name="categorie[]" value="soins"><label for="cat-1">Soins</label>
+              <input id="cat-1" type="checkbox" name="categorie[]" value="soins"><label for="cat-1"><span data-i18n="Soins">Soins</span></label>
             </p>
             <p class="case">
-              <input id="cat-2" type="checkbox" name="categorie[]" value="mobilier"><label for="cat-2">Mobilier</label>
+              <input id="cat-2" type="checkbox" name="categorie[]" value="mobilier"><label for="cat-2"><span data-i18n="Mobilier">Mobilier</span></label>
             </p>
             <p class="case">
-              <input id="cat-3" type="checkbox" name="categorie[]" value="consommables"><label for="cat-3">Consommables</label>
+              <input id="cat-3" type="checkbox" name="categorie[]" value="consommables"><label for="cat-3"><span data-i18n="Consommables">Consommables</span></label>
             </p>
           </fieldset>
           <p class="case">
-            <input id="disponibles" name="disponible" type="checkbox" value="oui"><label for="disponibles">Disponibles seulement</label>
+            <input id="disponibles" name="disponible" type="checkbox" value="oui"><label for="disponibles"><span data-i18n="Disponibles seulement">Disponibles seulement</span></label>
           </p>
           <p>
-            <label for="tri">Trier par</label><select id="tri" name="tri"><option value="pertinence">Pertinence</option><option value="prix">Prix</option><option value="nouveaute">Nouveauté</option><option value="disponibilite">Disponibilité</option></select>
-            <label for="ordre">Ordre</label><select id="ordre" name="ordre"><option value="asc">Croissant</option><option value="desc">Décroissant</option></select>
+            <label for="tri"><span data-i18n="Trier par">Trier par</span></label><select id="tri" name="tri"><option value="pertinence" data-i18n="Pertinence">Pertinence</option><option value="prix" data-i18n="Prix">Prix</option><option value="nouveaute" data-i18n="Nouveauté">Nouveauté</option><option value="disponibilite" data-i18n="Disponibilité">Disponibilité</option></select>
+            <label for="ordre"><span data-i18n="Ordre">Ordre</span></label><select id="ordre" name="ordre"><option value="asc" data-i18n="Croissant">Croissant</option><option value="desc" data-i18n="Décroissant">Décroissant</option></select>
           </p>
-          <button class="btn" type="submit">Appliquer les filtres</button>
+          <button class="btn" type="submit"><span data-i18n="Appliquer les filtres">Appliquer les filtres</span></button>
         </form>
         <section class="resultats" aria-labelledby="titre-resultats">
-          <h2 id="titre-resultats" aria-live="polite">Résultats</h2>
-          <p id="aucun-resultat" hidden>Aucun produit ne correspond à votre recherche.</p>
+          <h2 id="titre-resultats" aria-live="polite"><span data-i18n="Résultats">Résultats</span></h2>
+          <p id="aucun-resultat" hidden><span data-i18n="Aucun produit ne correspond à votre recherche.">Aucun produit ne correspond à votre recherche.</span></p>
           <p id="message-recherche" aria-live="polite"></p>
           <ul id="resultats-produits" class="produits liste-reset">
           </ul>
           <nav class="pagination" aria-label="Pagination">
             <ul class="liste-reset">
               <li>
-                <a href="recherche.html?page=1" aria-current="page"><span class="visually-hidden">Page </span>1</a>
+                <a href="recherche.html?page=1" aria-current="page"><span class="visually-hidden"><span data-i18n="Page">Page</span> </span>1</a>
               </li>
               <li>
-                <a href="recherche.html?page=2"><span class="visually-hidden">Page </span>2</a>
+                <a href="recherche.html?page=2"><span class="visually-hidden"><span data-i18n="Page">Page</span> </span>2</a>
               </li>
               <li>
-                <a href="recherche.html?page=3"><span class="visually-hidden">Page </span>3</a>
+                <a href="recherche.html?page=3"><span class="visually-hidden"><span data-i18n="Page">Page</span> </span>3</a>
               </li>
               <li>
-                <a href="recherche.html?page=2">Suivant <span aria-hidden="true">→</span></a>
+                <a href="recherche.html?page=2"><span data-i18n="Suivant">Suivant</span> <span aria-hidden="true">→</span></a>
               </li>
             </ul>
           </nav>
@@ -140,36 +140,36 @@
       </div>
     </main>
     <footer class="pied">
-      <nav aria-label="Informations légales">
-        <h2>Informations</h2>
+      <nav aria-label="Informations légales" data-i18n-label="Informations légales">
+        <h2><span data-i18n="Informations">Informations</span></h2>
         <ul class="liste-reset">
           <li>
-            <a href="cgu.html">CGU</a>
+            <a href="cgu.html"><span data-i18n="CGU">CGU</span></a>
           </li>
           <li>
-            <a href="mentions-legales.html">Mentions légales</a>
+            <a href="mentions-legales.html"><span data-i18n="Mentions légales">Mentions légales</span></a>
           </li>
         </ul>
       </nav>
-      <nav aria-label="Contact">
+      <nav aria-label="Contact" data-i18n-label="Contact">
         <h2>Althea Systems</h2>
         <ul class="liste-reset">
           <li>
-            <a href="contact.html">Contact</a>
+            <a href="contact.html"><span data-i18n="Contact">Contact</span></a>
           </li>
           <li>
-            <a href="a-propos.html">À propos d’Althea Systems</a>
+            <a href="a-propos.html"><span data-i18n="À propos d’Althea Systems">À propos d’Althea Systems</span></a>
           </li>
         </ul>
       </nav>
-      <nav aria-label="Réseaux sociaux">
-        <h2>Nous suivre</h2>
+      <nav aria-label="Réseaux sociaux" data-i18n-label="Réseaux sociaux">
+        <h2><span data-i18n="Nous suivre">Nous suivre</span></h2>
         <ul class="liste-reset">
           <li>
-            <a href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer">LinkedIn<span class="visually-hidden"> (nouvel onglet)</span></a>
+            <a href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer">LinkedIn<span class="visually-hidden"> <span data-i18n="(nouvel onglet)">(nouvel onglet)</span></span></a>
           </li>
           <li>
-            <a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer">Instagram<span class="visually-hidden"> (nouvel onglet)</span></a>
+            <a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer">Instagram<span class="visually-hidden"> <span data-i18n="(nouvel onglet)">(nouvel onglet)</span></span></a>
           </li>
         </ul>
       </nav>

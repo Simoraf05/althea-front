@@ -1,3 +1,4 @@
+import { t, tn, locale } from './langue.js';
 import { produits } from './produits.js';
 import { formaterPrix } from './outils.js';
 import { lireTri, trierPar } from './tri.js';
@@ -17,20 +18,20 @@ export function creerCarte({ id, nom, prix, stock, image }) {
   const titre = document.createElement('h3');
   const lien = document.createElement('a');
   lien.href = `produit.html?id=${encodeURIComponent(id)}`;
-  lien.textContent = nom;
+  lien.textContent = t(nom);
   titre.append(lien);
   const tarif = document.createElement('p');
   tarif.className = 'prix';
   tarif.textContent = formaterPrix(prix);
   const disponibilite = document.createElement('p');
   disponibilite.className = stock === 0 ? 'stock stock-rupture' : 'stock';
-  disponibilite.textContent = stock === 0 ? 'En rupture de stock' : 'En stock';
+  disponibilite.textContent = stock === 0 ? t("En rupture de stock") : t("En stock");
   const bouton = document.createElement('button');
   bouton.type = 'button';
   bouton.className = 'btn';
   bouton.dataset.id = id;
   bouton.disabled = stock === 0;
-  bouton.textContent = stock === 0 ? 'Indisponible' : 'Ajouter au panier';
+  bouton.textContent = stock === 0 ? t("Indisponible") : t("Ajouter au panier");
   carte.append(photo, titre, tarif, disponibilite, bouton);
   ligne.append(carte);
   return ligne;
@@ -47,7 +48,7 @@ export function brancherAjouts(liste, message) {
     if (!bouton || !liste.contains(bouton) || bouton.disabled) return;
     const ok = ajouter(bouton.dataset.id);
     mettreAJourIcone();
-    message.textContent = ok ? 'Produit ajouté au panier.' : 'Ajout impossible : limite de 99 articles par produit.';
+    message.textContent = ok ? t("Produit ajouté au panier.") : t("Ajout impossible : limite de 99 articles par produit.");
   });
 }
 
@@ -63,7 +64,7 @@ export function initialiserCatalogue() {
   const rafraichir = () => {
     const selection = caseDispo.checked ? produits.filter((produit) => produit.stock > 0) : produits;
     afficherCatalogue(liste, trierPar(selection, choix.value));
-    nombre.textContent = `${selection.length} produits`;
+    nombre.textContent = tn('produits', selection.length);
     url.searchParams.set('tri', choix.value);
     if (caseDispo.checked) url.searchParams.set('disponible', 'oui');
     else url.searchParams.delete('disponible');

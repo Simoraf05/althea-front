@@ -14,57 +14,57 @@
     <script type="module" src="js/main.js"></script>
   </head>
   <body>
-    <a class="evitement" href="#contenu">Aller au contenu</a>
+    <a class="evitement" href="#contenu"><span data-i18n="Aller au contenu">Aller au contenu</span></a>
     <header class="entete">
       <a class="logo" href="index.html"><img src="img/logo.svg" alt="Althea Systems, accueil" width="240" height="60"></a>
-      <a class="panier" href="panier.html">Panier <span class="visually-hidden compteur-texte">(0 article)</span></a>
-      <button class="menu-bouton" type="button" aria-expanded="true" aria-controls="menu-principal"><span aria-hidden="true">☰</span> Menu</button>
+      <a class="panier" href="panier.html"><span data-i18n="Panier">Panier</span> <span class="visually-hidden compteur-texte">(0 article)</span></a>
+      <button class="menu-bouton" type="button" aria-expanded="true" aria-controls="menu-principal"><span aria-hidden="true">☰</span> <span data-i18n="Menu">Menu</span></button>
       <form class="recherche" role="search" action="recherche.html" method="get">
-        <label class="visually-hidden" for="q">Rechercher un produit</label>
-        <input id="q" name="q" type="search" placeholder="Quel matériel cherchez-vous ?">
-        <button type="submit">Rechercher</button>
+        <label class="visually-hidden" for="q"><span data-i18n="Rechercher un produit">Rechercher un produit</span></label>
+        <input id="q" name="q" type="search" placeholder="Quel matériel cherchez-vous ?" data-i18n-placeholder="Quel matériel cherchez-vous ?">
+        <button type="submit"><span data-i18n="Rechercher">Rechercher</span></button>
       </form>
-      <nav id="menu-principal" class="menu" aria-label="Menu principal">
+      <nav id="menu-principal" class="menu" aria-label="Menu principal" data-i18n-label="Menu principal">
         <ul class="liste-reset">
           <li>
-            <a href="index.html" aria-current="page">Accueil</a>
+            <a href="index.html" aria-current="page"><span data-i18n="Accueil">Accueil</span></a>
           </li>
           <li>
-            <a href="categorie.html">Diagnostic</a>
+            <a href="categorie.html"><span data-i18n="Diagnostic">Diagnostic</span></a>
           </li>
           <li>
-            <a href="connexion.html">Se connecter</a>
+            <a href="connexion.html"><span data-i18n="Se connecter">Se connecter</span></a>
           </li>
           <li>
-            <a href="inscription.html">S’inscrire</a>
+            <a href="inscription.html"><span data-i18n="S’inscrire">S’inscrire</span></a>
           </li>
           <li>
-            <a href="cgu.html">CGU</a>
+            <a href="cgu.html"><span data-i18n="CGU">CGU</span></a>
           </li>
           <li>
-            <a href="mentions-legales.html">Mentions légales</a>
+            <a href="mentions-legales.html"><span data-i18n="Mentions légales">Mentions légales</span></a>
           </li>
           <li>
-            <a href="contact.html">Contact</a>
+            <a href="contact.html"><span data-i18n="Contact">Contact</span></a>
           </li>
           <li>
-            <a href="a-propos.html">À propos d’Althea Systems</a>
+            <a href="a-propos.html"><span data-i18n="À propos d’Althea Systems">À propos d’Althea Systems</span></a>
           </li>
         </ul>
         <p class="langues">
-          Langue :
+          <span data-i18n="Langue :">Langue :</span>
           <a href="index.html" lang="fr" hreflang="fr" aria-current="true">Français</a>
           <a href="?lang=en" lang="en" hreflang="en">English</a>
           <a href="?lang=ar" lang="ar" hreflang="ar" dir="rtl">العربية</a>
         </p>
         <p class="liens-mobile">
-          <a href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer">LinkedIn<span class="visually-hidden"> (nouvel onglet)</span></a> · <a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer">Instagram<span class="visually-hidden"> (nouvel onglet)</span></a>
+          <a href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer">LinkedIn<span class="visually-hidden"> <span data-i18n="(nouvel onglet)">(nouvel onglet)</span></span></a> · <a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer">Instagram<span class="visually-hidden"> <span data-i18n="(nouvel onglet)">(nouvel onglet)</span></span></a>
         </p>
       </nav>
     </header>
     <main id="contenu" tabindex="-1">
       <div class="intro">
-        <h1>Votre quotidien médical,<br>simplement bien équipé.</h1>
+        <h1><span data-i18n="Votre quotidien médical,">Votre quotidien médical,</span><br><span data-i18n="simplement bien équipé.">simplement bien équipé.</span></h1>
       </div>
       <section class="carrousel" aria-label="À la une">
         <ul id="une-defile" class="defile liste-reset" tabindex="0" aria-label="Offres à la une, à faire défiler">
@@ -75,107 +75,107 @@
             </picture>
             <div class="slide-texte">
               <p class="accroche">
-                Bien équipé, au quotidien.
+                <span data-i18n="Bien équipé, au quotidien.">Bien équipé, au quotidien.</span>
               </p>
               <p>
-                Le matériel de diagnostic à portée de main.
+                <span data-i18n="Le matériel de diagnostic à portée de main.">Le matériel de diagnostic à portée de main.</span>
               </p>
-              <a href="categorie.html">Explorer le diagnostic</a>
+              <a href="categorie.html"><span data-i18n="Explorer le diagnostic">Explorer le diagnostic</span></a>
             </div>
           </li>
           <li id="une-2" class="slide">
             <img src="img/banniere-echographe.png" alt="" width="1672" height="941" loading="lazy">
             <div class="slide-texte">
               <p class="accroche">
-                Voir plus loin.
+                <span data-i18n="Voir plus loin.">Voir plus loin.</span>
               </p>
               <p>
-                Découvrez le matériel pour vos examens.
+                <span data-i18n="Découvrez le matériel pour vos examens.">Découvrez le matériel pour vos examens.</span>
               </p>
-              <a href="categorie.html">Explorer le diagnostic</a>
+              <a href="categorie.html"><span data-i18n="Explorer le diagnostic">Explorer le diagnostic</span></a>
             </div>
           </li>
           <li id="une-3" class="slide">
             <img src="img/banniere-cabinet.png" alt="" width="1672" height="941" loading="lazy">
             <div class="slide-texte">
               <p class="accroche">
-                Un cabinet qui vous ressemble.
+                <span data-i18n="Un cabinet qui vous ressemble.">Un cabinet qui vous ressemble.</span>
               </p>
               <p>
-                Du mobilier aux petits essentiels.
+                <span data-i18n="Du mobilier aux petits essentiels.">Du mobilier aux petits essentiels.</span>
               </p>
-              <a href="categorie.html">Explorer le diagnostic</a>
+              <a href="categorie.html"><span data-i18n="Explorer le diagnostic">Explorer le diagnostic</span></a>
             </div>
           </li>
         </ul>
         <nav class="pastilles" aria-label="Choisir une slide">
-          <a href="#une-1"><span class="visually-hidden">Slide 1</span></a>
-          <a href="#une-2"><span class="visually-hidden">Slide 2</span></a>
-          <a href="#une-3"><span class="visually-hidden">Slide 3</span></a>
+          <a href="#une-1"><span class="visually-hidden"><span data-i18n="Slide 1">Slide 1</span></span></a>
+          <a href="#une-2"><span class="visually-hidden"><span data-i18n="Slide 2">Slide 2</span></span></a>
+          <a href="#une-3"><span class="visually-hidden"><span data-i18n="Slide 3">Slide 3</span></span></a>
         </nav>
         <div class="commandes-carrousel">
-          <button class="btn precedent" type="button" aria-controls="une-defile">Précédent</button>
-          <button class="btn suivant" type="button" aria-controls="une-defile">Suivant</button>
+          <button class="btn precedent" type="button" aria-controls="une-defile"><span data-i18n="Précédent">Précédent</span></button>
+          <button class="btn suivant" type="button" aria-controls="une-defile"><span data-i18n="Suivant">Suivant</span></button>
         </div>
       </section>
       <p class="presentation">
-        Althea Systems accompagne les professionnels de santé dans l’équipement de leur cabinet. Retrouvez le matériel adapté aux gestes de chaque jour.
+        <span data-i18n="Althea Systems accompagne les professionnels de santé dans l’équipement de leur cabinet. Retrouvez le matériel adapté aux gestes de chaque jour.">Althea Systems accompagne les professionnels de santé dans l’équipement de leur cabinet. Retrouvez le matériel adapté aux gestes de chaque jour.</span>
       </p>
       <section class="categories" aria-labelledby="titre-categories">
-        <h2 id="titre-categories">Les univers du cabinet</h2>
+        <h2 id="titre-categories"><span data-i18n="Les univers du cabinet">Les univers du cabinet</span></h2>
         <ul class="liste-reset">
           <li>
-            <a href="categorie.html"><img src="img/categorie-diagnostic.png" alt="" width="1448" height="1086" loading="lazy"><span>Diagnostic</span></a>
+            <a href="categorie.html"><img src="img/categorie-diagnostic.png" alt="" width="1448" height="1086" loading="lazy"><span><span data-i18n="Diagnostic">Diagnostic</span></span></a>
           </li>
           <li>
-            <a href="categorie.html"><img src="img/categorie-soins.png" alt="" width="1448" height="1086" loading="lazy"><span>Soins</span></a>
+            <a href="categorie.html"><img src="img/categorie-soins.png" alt="" width="1448" height="1086" loading="lazy"><span><span data-i18n="Soins">Soins</span></span></a>
           </li>
           <li>
-            <a href="categorie.html"><img src="img/categorie-mobilier.png" alt="" width="1448" height="1086" loading="lazy"><span>Mobilier</span></a>
+            <a href="categorie.html"><img src="img/categorie-mobilier.png" alt="" width="1448" height="1086" loading="lazy"><span><span data-i18n="Mobilier">Mobilier</span></span></a>
           </li>
           <li>
-            <a href="categorie.html"><img src="img/categorie-consommables.png" alt="" width="1448" height="1086" loading="lazy"><span>Consommables</span></a>
+            <a href="categorie.html"><img src="img/categorie-consommables.png" alt="" width="1448" height="1086" loading="lazy"><span><span data-i18n="Consommables">Consommables</span></span></a>
           </li>
         </ul>
       </section>
       <section class="top-produits" aria-labelledby="titre-top">
-        <h2 id="titre-top">Les Top Produits du moment</h2>
+        <h2 id="titre-top"><span data-i18n="Les Top Produits du moment">Les Top Produits du moment</span></h2>
         <p id="message-selection-accueil" aria-live="polite"></p>
         <ul id="selection-accueil" class="liste-top liste-reset">
         </ul>
       </section>
     </main>
     <footer class="pied">
-      <nav aria-label="Informations légales">
-        <h2>Informations</h2>
+      <nav aria-label="Informations légales" data-i18n-label="Informations légales">
+        <h2><span data-i18n="Informations">Informations</span></h2>
         <ul class="liste-reset">
           <li>
-            <a href="cgu.html">CGU</a>
+            <a href="cgu.html"><span data-i18n="CGU">CGU</span></a>
           </li>
           <li>
-            <a href="mentions-legales.html">Mentions légales</a>
+            <a href="mentions-legales.html"><span data-i18n="Mentions légales">Mentions légales</span></a>
           </li>
         </ul>
       </nav>
-      <nav aria-label="Contact">
+      <nav aria-label="Contact" data-i18n-label="Contact">
         <h2>Althea Systems</h2>
         <ul class="liste-reset">
           <li>
-            <a href="contact.html">Contact</a>
+            <a href="contact.html"><span data-i18n="Contact">Contact</span></a>
           </li>
           <li>
-            <a href="a-propos.html">À propos d’Althea Systems</a>
+            <a href="a-propos.html"><span data-i18n="À propos d’Althea Systems">À propos d’Althea Systems</span></a>
           </li>
         </ul>
       </nav>
-      <nav aria-label="Réseaux sociaux">
-        <h2>Nous suivre</h2>
+      <nav aria-label="Réseaux sociaux" data-i18n-label="Réseaux sociaux">
+        <h2><span data-i18n="Nous suivre">Nous suivre</span></h2>
         <ul class="liste-reset">
           <li>
-            <a href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer">LinkedIn<span class="visually-hidden"> (nouvel onglet)</span></a>
+            <a href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer">LinkedIn<span class="visually-hidden"> <span data-i18n="(nouvel onglet)">(nouvel onglet)</span></span></a>
           </li>
           <li>
-            <a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer">Instagram<span class="visually-hidden"> (nouvel onglet)</span></a>
+            <a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer">Instagram<span class="visually-hidden"> <span data-i18n="(nouvel onglet)">(nouvel onglet)</span></span></a>
           </li>
         </ul>
       </nav>
