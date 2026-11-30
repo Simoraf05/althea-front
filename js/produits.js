@@ -1,20 +1,50 @@
-export const produits = [
-  { id: 'tensiometre', nom: 'Tensiomètre électronique de bras', prix: 49.9, stock: 0, prioritaire: true,
-    categorie: 'diagnostic', image: 'img/tensiometre-face-800.jpg', description: 'Tensiomètre de bras numérique.', caracteristique: 'Brassard 22 à 42 cm, mémoire de 60 mesures.' },
-  { id: 'kit-diagnostic', nom: 'Kit de diagnostic médical', prix: 129, stock: 8, prioritaire: true,
-    categorie: 'diagnostic', image: 'img/categorie-diagnostic.png', description: 'Les accessoires pour les examens du cabinet.', caracteristique: 'Kit de diagnostic avec rangement.' },
-  { id: 'oxymetre', nom: 'Oxymètre de pouls', prix: 34.5, stock: 20, prioritaire: true,
-    categorie: 'diagnostic', image: 'img/oxymetre-photo.jpg', description: 'Mesure du pouls et de la saturation.', caracteristique: 'Écran numérique, alimentation par piles.' },
-  { id: 'stethoscope', nom: 'Stéthoscope', prix: 39.9, stock: 15, prioritaire: false,
-    categorie: 'diagnostic', image: 'img/stethoscope-photo.png', description: 'Stéthoscope pour les examens courants.', caracteristique: 'Double pavillon et embouts souples.' },
-  { id: 'kit-soins', nom: 'Kit de soins', prix: 24.9, stock: 15, prioritaire: false,
-    categorie: 'soins', image: 'img/categorie-soins.png', description: 'Matériel pour les soins du quotidien.', caracteristique: 'Compresses et accessoires de soins.' },
-  { id: 'gants', nom: 'Gants nitrile <img src="x" onerror="alert(1)">', prix: 9.9, stock: 30, prioritaire: false,
-    categorie: 'consommables', image: 'img/categorie-consommables.png', description: 'Produit de test : son nom doit rester du texte.', caracteristique: 'Boîte de 100 gants sans latex.' },
-  { id: 'echographe', nom: 'Échographe portable', prix: 2490, stock: 0, prioritaire: false,
-    categorie: 'diagnostic', image: 'img/banniere-echographe.png', description: 'Appareil pour les examens par échographie.', caracteristique: 'Écran intégré et appareil transportable.' },
-  { id: 'table-examen', nom: 'Table d’examen', prix: 289, stock: 6, prioritaire: false,
-    categorie: 'mobilier', image: 'img/categorie-mobilier.png', description: 'Table pour équiper le cabinet.', caracteristique: 'Dossier réglable et revêtement lavable.' },
-];
-
+const IMAGES = {
+  'tensiometre-bras': 'img/tensiometre-face-800.jpg',
+  oxymetre: 'img/oxymetre-photo.jpg',
+  stethoscope: 'img/stethoscope-photo.png',
+  thermometre: 'img/categorie-diagnostic.png',
+  otoscope: 'img/categorie-diagnostic.png',
+  poignet: 'img/categorie-diagnostic.png',
+  brassard: 'img/tensiometre-accessoires-800.jpg',
+  gants: 'img/categorie-consommables.png',
+};
+export const produits = [];
 export const trouverProduit = (id) => produits.find((produit) => produit.id === id);
+export const echec = (type, message) => Object.assign(new Error(message), { type });
+
+export function produitValide(p) {
+  return p !== null && typeof p === 'object'
+    && typeof p.id === 'string' && /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(p.id)
+    && typeof p.nom === 'string' && p.nom.trim().length > 0
+    && Number.isFinite(p.prix) && p.prix >= 0
+    && Number.isInteger(p.stock) && p.stock >= 0;
+}
+
+export async function chargerProduits() {
+  let reponse;
+  try { reponse = await fetch('data/produits.json'); }
+  catch { throw echec('reseau', 'Chargement impossible'); }
+  if (reponse.status === 404) throw echec('absent', 'Catalogue absent');
+  if (!reponse.ok) throw echec('serveur', `HTTP ${reponse.status}`);
+  let donnees;
+  try { donnees = await reponse.json(); }
+  catch { throw echec('format', 'JSON invalide'); }
+  if (!Array.isArray(donnees)) throw echec('format', 'Tableau attendu');
+  const ids = new Set();
+  const propres = donnees.filter(produitValide).filter((p) => {
+    if (ids.has(p.id)) return false;
+    ids.add(p.id);
+    return true;
+  }).map((p) => ({
+    id: p.id, nom: p.nom.trim(), prix: p.prix, stock: p.stock,
+    prioritaire: p.prioritaire === true,
+    categorie: ['diagnostic', 'soins', 'mobilier', 'consommables'].includes(p.categorie) ? p.categorie : '',
+    description: typeof p.description === 'string' ? p.description : '',
+    caracteristique: Array.isArray(p.caracteristiques) ? p.caracteristiques.filter((c) => typeof c === 'string').join(', ') : '',
+    image: typeof p.image === 'string' && /^img\/[a-zA-Z0-9_./-]+\.(png|jpe?g|svg|webp)$/.test(p.image)
+      && !p.image.includes('..') ? p.image : IMAGES[p.id] ?? 'img/logo.svg',
+    dateAjout: typeof p.dateAjout === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(p.dateAjout)
+      && Number.isFinite(Date.parse(p.dateAjout)) ? p.dateAjout : '1970-01-01',
+  }));
+  produits.splice(0, produits.length, ...propres);
+}

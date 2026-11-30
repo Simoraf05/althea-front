@@ -229,8 +229,8 @@ input, select {
 .menu {
   position: absolute;
   top: 100%;
-  left: 0;
-  right: 0;
+  inset-inline-start: 0;
+  inset-inline-end: 0;
   z-index: 5;
   padding: 1rem max(1rem, calc((100% - 70rem) / 2));
   background: var(--couleur-surface);
@@ -1064,3 +1064,11 @@ legend {
   font-size: 1.4rem;
   margin-block: 1rem;
 }
+
+.etat-chargement, .alerte-site { padding: 1rem; margin-block: 1rem; }
+.alerte-site { border: 2px solid currentColor; }
+.etat-chargement::before { content: ''; display: inline-block; width: 1rem; height: 1rem; margin-inline-end: .5rem; border: 2px solid currentColor; border-inline-end-color: transparent; border-radius: 50%; }
+@media (prefers-reduced-motion: no-preference) {
+  .etat-chargement::before { animation: tourner 1s linear infinite; }
+}
+@keyframes tourner { to { transform: rotate(360deg); } }

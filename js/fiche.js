@@ -33,7 +33,7 @@ export function initialiserFiche() {
   champ.disabled = produit.stock === 0;
   bouton.disabled = produit.stock === 0;
   bouton.textContent = produit.stock === 0 ? 'En rupture de stock' : 'Ajouter au panier';
-  if (produit.id !== 'tensiometre') {
+  if (produit.id !== 'tensiometre-bras') {
     const galerie = fiche.querySelector('.galerie');
     const photo = document.createElement('img');
     photo.src = produit.image;
@@ -44,14 +44,14 @@ export function initialiserFiche() {
     ligne.append(photo);
     galerie.replaceChildren(ligne);
     fiche.querySelector('.tailles').hidden = true;
-    const details = fiche.querySelector('.caracteristiques dl');
-    const terme = document.createElement('dt');
-    terme.textContent = 'Caractéristiques';
-    const valeur = document.createElement('dd');
-    valeur.textContent = produit.caracteristique;
-    details.replaceChildren(terme, valeur);
-    fiche.querySelector('.caracteristiques > p').textContent = produit.description;
   }
+  const details = fiche.querySelector('.caracteristiques dl');
+  const terme = document.createElement('dt');
+  terme.textContent = 'Caractéristiques';
+  const valeur = document.createElement('dd');
+  valeur.textContent = produit.caracteristique;
+  details.replaceChildren(terme, valeur);
+  fiche.querySelector('.caracteristiques > p').textContent = produit.description;
   document.querySelector('.ariane [aria-current]').textContent = produit.nom;
   form.addEventListener('submit', (event) => {
     event.preventDefault();

@@ -20,7 +20,8 @@ export function charger() {
     return [];
   }
 }
-export const panier = charger();
+export const panier = [];
+export const initialiserPanier = () => recharger();
 
 const sauvegarder = () => {
   try {
