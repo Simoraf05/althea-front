@@ -66,7 +66,7 @@
   "regle-special": "رمز خاص واحد",
   "fait": "مكتمل",
   "manquant": "غير مكتمل",
-  "mdp-manque": "المطلوب: {regles}.",
+  "mdp-manque": "المفقود: {regles}.",
   "message-attente": "جارٍ التحقق…",
   "chargement": "جارٍ تحميل الكتالوج…",
   "erreur-reseau": "تعذر الاتصال. تحقق من الشبكة وحاول مجددًا.",
@@ -258,5 +258,10 @@
   "Produit introuvable": "المنتج غير موجود",
   "Ce produit est introuvable.": "تعذر العثور على هذا المنتج.",
   "Produit introuvable · Althea Systems": "المنتج غير موجود · ألتيا سيستمز",
-  "Aucun avis pour un produit inconnu.": "لا توجد تقييمات لمنتج غير معروف."
+  "Aucun avis pour un produit inconnu.": "لا توجد تقييمات لمنتج غير معروف.",
+  "mdp-regle-longueur": "8 أحرف على الأقل",
+  "mdp-regle-majuscule": "حرف كبير",
+  "mdp-regle-minuscule": "حرف صغير",
+  "mdp-regle-chiffre": "رقم",
+  "mdp-regle-special": "رمز خاص"
 }

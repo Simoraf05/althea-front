@@ -45,7 +45,7 @@ function initialiserRegles(champ) {
       if (etat) etat.textContent = t(ok ? 'fait' : 'manquant');
     });
     const message = document.querySelector('#aide-mdp');
-    if (message) message.textContent = manquantes.length ? t('mdp-manque', { regles: manquantes.map((cle) => t(cle)).join(', ') }) : t('mdp-ok');
+    if (message) message.textContent = manquantes.length ? t('mdp-manque', { regles: manquantes.map((cle) => t(`mdp-${cle}`)).join(', ') }) : t('mdp-ok');
   };
   champ.addEventListener('input', mettreAJour);
   mettreAJour();
@@ -59,7 +59,13 @@ export function initialiserInscription() {
   initialiserRegles(mdp);
   form.addEventListener('submit', (event) => {
     event.preventDefault();
-    afficherErreurs(form, verifierInscription({ ...lire(form), cgu: form.elements.namedItem('cgu').checked }));
+    const donnees = lire(form);
+    const erreurs = verifierInscription({ ...donnees, cgu: form.elements.namedItem('cgu').checked });
+    if (erreurs.mdp) {
+      const regles = reglesManquantes(donnees.mdp).map((cle) => t(`mdp-${cle}`)).join(', ');
+      erreurs.mdp = t('mdp-manque', { regles });
+    }
+    afficherErreurs(form, erreurs);
   });
 }
 
