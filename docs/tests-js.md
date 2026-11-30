@@ -60,3 +60,13 @@ Un point d’arrêt a été posé dans `ajouter`, avant la modification de la li
 ## Limites
 
 Les comptes restent des maquettes : pas de serveur et pas d’exercice d’intersession. Le contrôle au lecteur d’écran et les validations officielles W3C restent à faire. Les produits et les avis sont des exemples pour le TP.
+
+## Jour 4 : étapes 1 à 7
+
+Lancer Live Server puis ouvrir `categorie.html?tests` : 24 tests. Les nouveaux tests couvrent les critères URL invalides, la distance de Levenshtein, les quatre rangs de correspondance, les tris et les produits invalides.
+
+Les données et les avis viennent du dossier fourni par le cours. Les prix et stocks suivent ce JSON. Les images existantes sont associées aux identifiants dans `produits.js`.
+
+La suite du TP 4 n’est pas encore réalisée : formulaires JavaScript, langues, Vite et rendu final.
+
+Contrôle du 30 novembre : 24 tests réussis, sept pages sans débordement à 360 px, images chargées, recherche et panier persistants vérifiés, quatre types d’erreur JSON vérifiés. Live Server injecte un script de rechargement automatique que la CSP bloque ; cela n’empêche pas le fonctionnement du site.
