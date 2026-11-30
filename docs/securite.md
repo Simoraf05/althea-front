@@ -15,7 +15,7 @@ Un nom de produit, une recherche dans l’URL ou un avis sont des données non f
 
 Les modules créent les éléments avec `document.createElement`, puis affectent chaque valeur avec `textContent`. Ils n’utilisent pas `innerHTML` pour afficher des données. La CSP `default-src 'self'` bloque aussi l’exécution de scripts inline.
 
-Le catalogue conserve volontairement le nom de test `Gants nitrile <img src="x" onerror="alert(1)">`. Le fichier `public/data/avis.json` contient également un texte d’avis piégé et une note invalide. Ces valeurs doivent rester visibles comme du texte ; l’avis noté 50 est écarté. Les produits chargés depuis `public/data/produits.json` sont contrôlés avec une liste blanche et les cartes utilisent `textContent`. Les scénarios interactifs sont listés dans `docs/tests-js.md`.
+Le catalogue conserve volontairement le nom de test `Gants nitrile <img …>` pour vérifier l’affichage sûr. L’avis piégé est isolé dans `js/tests.js` ; `public/data/avis.json` ne contient que des avis de démonstration valides. Les notes hors de l’intervalle 1–5 sont écartées par le rendu. Les produits sont contrôlés avec une liste blanche et les cartes utilisent `textContent`. Les scénarios interactifs sont listés dans `docs/tests-js.md`.
 
 ## Stockage navigateur
 

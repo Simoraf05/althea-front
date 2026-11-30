@@ -6,7 +6,7 @@ La suite couvre : chargement et forme des produits; formatage des prix; listes b
 
 Le résultat est affiché dans `#statut-tests` et dans la console. Toute modification du résultat nécessite de mettre ce tableau documentaire à jour après vérification.
 
-Dernière exécution locale du Jour 4 : **28 / 28 tests réussis**. Les essais manuels ci-dessous restent à consigner séparément.
+Dernière exécution de la suite : **29 / 29 vérifications réussies** après les corrections du Jour 4. Les essais manuels ci-dessous restent à vérifier séparément dans un navigateur.
 
 ## Vérifications manuelles de démonstration
 
