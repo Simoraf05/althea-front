@@ -1,3 +1,4 @@
+import { initialiserInscription, initialiserConnexion } from './formulaires.js';
 import { chargerProduits } from './produits.js';
 import { montrerChargement, montrerErreurDonnees } from './chargement.js';
 import { initialiserPanier as chargerPanier } from './panier.js';
@@ -12,6 +13,8 @@ import { initialiserCatalogue, initialiserSelections } from './catalogue.js';
 import { mettreAJourIcone } from './icone-panier.js';
 
 initialiserMenu();
+initialiserInscription();
+initialiserConnexion();
 const fin = montrerChargement();
 let donneesPretes = false;
 try {

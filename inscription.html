@@ -54,8 +54,8 @@
         <p class="langues">
           Langue :
           <a href="inscription.html" lang="fr" hreflang="fr" aria-current="true">Français</a>
-          <a href="en/index.html" lang="en" hreflang="en">English</a>
-          <a href="ar/index.html" lang="ar" hreflang="ar" dir="rtl">العربية</a>
+          <a href="?lang=en" lang="en" hreflang="en">English</a>
+          <a href="?lang=ar" lang="ar" hreflang="ar" dir="rtl">العربية</a>
         </p>
         <p class="liens-mobile">
           <a href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer">LinkedIn<span class="visually-hidden"> (nouvel onglet)</span></a> · <a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer">Instagram<span class="visually-hidden"> (nouvel onglet)</span></a>
@@ -67,6 +67,8 @@
         <h1>Créer un compte</h1>
       </div>
       <form class="formulaire" action="inscription.html" method="post">
+        <div class="resume-erreurs" tabindex="-1" hidden></div>
+        <p class="message-formulaire" role="status"></p>
         <p>
           <label for="prenom">Prénom (obligatoire)</label>
           <input id="prenom" name="prenom" type="text" autocomplete="given-name" required aria-describedby="erreur-prenom" maxlength="50">
@@ -82,12 +84,21 @@
           <input id="email" name="email" type="email" autocomplete="email" required aria-describedby="erreur-email" >
           <span id="erreur-email" class="erreur">Saisissez une adresse e-mail valide.</span>
         </p>
-        <p>
-          <label for="mdp">Mot de passe (obligatoire)</label><input id="mdp" name="mdp" type="password" autocomplete="new-password" required minlength="12" aria-describedby="aide-mdp erreur-mdp"><span id="aide-mdp" class="aide">12 caractères au minimum. Utilisez un mot de passe unique.</span><span id="erreur-mdp" class="erreur">Saisissez au moins 12 caractères.</span>
-        </p>
+        <div class="champ">
+          <label for="mdp">Mot de passe (obligatoire)</label>
+          <input id="mdp" name="mdp" type="password" autocomplete="new-password" required minlength="8" aria-describedby="regles-mdp erreur-mdp">
+          <ul id="regles-mdp" class="regles">
+            <li data-regle="regle-longueur"><span class="symbole" aria-hidden="true">✗ </span>8 caractères au minimum<span class="visually-hidden etat-regle"> (manquant)</span></li>
+            <li data-regle="regle-majuscule"><span class="symbole" aria-hidden="true">✗ </span>Une majuscule<span class="visually-hidden etat-regle"> (manquant)</span></li>
+            <li data-regle="regle-minuscule"><span class="symbole" aria-hidden="true">✗ </span>Une minuscule<span class="visually-hidden etat-regle"> (manquant)</span></li>
+            <li data-regle="regle-chiffre"><span class="symbole" aria-hidden="true">✗ </span>Un chiffre<span class="visually-hidden etat-regle"> (manquant)</span></li>
+            <li data-regle="regle-special"><span class="symbole" aria-hidden="true">✗ </span>Un caractère spécial<span class="visually-hidden etat-regle"> (manquant)</span></li>
+          </ul>
+          <span id="erreur-mdp" class="erreur"></span>
+        </div>
         <p>
           <label for="confirmation">Confirmer le mot de passe (obligatoire)</label>
-          <input id="confirmation" name="confirmation" type="password" autocomplete="new-password" required aria-describedby="erreur-confirmation" minlength="12">
+          <input id="confirmation" name="confirmation" type="password" autocomplete="new-password" required aria-describedby="erreur-confirmation" minlength="8">
           <span id="erreur-confirmation" class="erreur">Confirmez votre mot de passe avec au moins 12 caractères.</span>
         </p>
         <p class="case">

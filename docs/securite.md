@@ -43,3 +43,9 @@ Le tri venant de l’adresse est comparé aux valeurs connues. Les prix doivent 
 Le panier ne sauvegarde que l’identifiant et la quantité. À la relecture, les produits inconnus, épuisés et les quantités invalides sont ignorés. Les doublons sont regroupés. Le total utilise le prix du catalogue, pas un prix stocké dans le navigateur.
 
 Ces contrôles protègent la maquette côté navigateur. Un futur serveur devra refaire les vérifications, notamment les prix et les stocks.
+
+## Formulaires du Jour 4
+
+La validation côté navigateur aide à remplir les champs, mais elle est contournable : le serveur devra refaire ces contrôles. La connexion attend 600 ms et répond toujours « E-mail ou mot de passe incorrect. ». Aucun compte n’est créé et aucun identifiant n’est envoyé.
+
+Le stockage ne doit contenir que le panier et la langue. Aucun nom, e-mail, mot de passe ou numéro de carte n’y est enregistré.

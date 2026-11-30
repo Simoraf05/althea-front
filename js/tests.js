@@ -1,3 +1,4 @@
+import { verifierNom, verifierEmail, verifierMotDePasse, verifierInscription } from './validation.js';
 import { formaterPrix } from './outils.js';
 import { trierCatalogue, trierPar, lireTri } from './tri.js';
 import { normaliser, filtrerProduits } from './recherche.js';
@@ -50,6 +51,16 @@ export function lancerTests() {
     ['nouveauté décroissante', chercher(exemples, criteres('tri=nouveaute&ordre=desc'))[0].nom === 'Superlampe'],
     ['disponibilité', chercher(exemples, criteres('tri=disponibilite')).at(-1).stock === 0],
     ['produit invalide écarté', !produitValide({ id: 'ABC', nom: 'A', prix: -1, stock: 0 })],
+  );
+  essais.push(
+    ['e-mail sans arobase', verifierEmail('adresse.example.com') === 'erreur-email'],
+    ['mot de passe trop court', verifierMotDePasse('Abcde1!') === 'erreur-mdp'],
+    ['mot de passe incomplet', verifierMotDePasse('abcdefg1') === 'erreur-mdp'],
+    ['mot de passe valide', verifierMotDePasse('Abcdef1!') === null],
+    ['nom avec apostrophe', verifierNom('N’Diaye') === null],
+    ['nom avec chiffres refusé', verifierNom('12345') === 'erreur-nom'],
+    ['confirmation différente', Boolean(verifierInscription({ prenom: 'Ryan', nom: 'Mambou', email: 'a@b.fr', mdp: 'Abcdef1!', confirmation: 'autre', cgu: true }).confirmation)],
+    ['stockage sans données personnelles', Object.keys(localStorage).every((cle) => ['althea-panier', 'althea-langue'].includes(cle))],
   );
   essais.forEach(([nom, ok]) => console.assert(ok, `Échec : ${nom}`));
   const reussis = essais.filter(([, ok]) => ok).length;
