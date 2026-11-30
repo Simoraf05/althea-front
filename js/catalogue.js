@@ -1,50 +1,48 @@
-import { el, formaterPrix } from './outils.js';
-import { trouverProduit } from './produits.js';
-import { ajouter } from './panier.js';
-import { mettreAJourIcone } from './icone-panier.js';
-import { annoncer } from './annonce.js';
+import { formaterPrix } from './outils.js';
+import { t } from './langue.js';
+
+const imagesParDefaut = {
+  'tensiometre-bras': 'img/tensiometre.svg',
+  'tensiometre-poignet': 'img/tensiometre-poignet.svg',
+  oxymetre: 'img/oxymetre.svg',
+  thermometre: 'img/thermometre.svg',
+  stethoscope: 'img/stethoscope.svg',
+  glucometre: 'img/glucometre.svg',
+};
 
 export function creerCarte({ id, nom, prix, stock, image }) {
-  const epuise = stock === 0;
-  const titre = el('h3', '', nom); // textContent : le nom reste du texte
-  titre.id = `nom-${id}`;
-  const img = el('img');
-  img.src = `img/${image}`;
-  img.alt = '';
-  const lien = el('a');
+  const li = document.createElement('li');
+  const article = document.createElement('article');
+  article.className = 'produit';
+  const lien = document.createElement('a');
   lien.href = `produit.html?id=${encodeURIComponent(id)}`;
-  lien.append(img, titre);
-
-  const bouton = el('button', 'btn', epuise ? 'Indisponible' : 'Ajouter au panier');
+  const photo = document.createElement('img');
+  photo.src = image || imagesParDefaut[id] || 'img/categorie-diagnostic.svg';
+  photo.alt = t(nom);
+  photo.width = 400;
+  photo.height = 300;
+  const titre = document.createElement('h3');
+  titre.textContent = t(nom);
+  lien.append(photo, titre);
+  const prixElement = document.createElement('p');
+  prixElement.className = 'prix';
+  prixElement.textContent = `${formaterPrix(prix)} ${t('TTC')}`;
+  const stockElement = document.createElement('p');
+  stockElement.className = stock > 0 ? 'stock' : 'stock stock-rupture';
+  stockElement.textContent = stock > 0 ? t('En stock') : t('En rupture de stock');
+  const bouton = document.createElement('button');
+  bouton.className = 'btn ajouter-panier';
   bouton.type = 'button';
   bouton.dataset.id = id;
-  bouton.disabled = epuise;
-  bouton.setAttribute('aria-describedby', titre.id);
-
-  const article = el('article', 'produit');
-  article.append(
-    lien,
-    el('p', 'prix', `${formaterPrix(prix)} TTC`),
-    el('p', epuise ? 'stock stock-rupture' : 'stock', epuise ? 'En rupture de stock' : 'En stock'),
-    bouton,
-  );
-  const li = el('li');
+  bouton.textContent = stock > 0 ? t('Ajouter au panier') : t('Indisponible');
+  bouton.disabled = stock <= 0;
+  article.append(lien, prixElement, stockElement, bouton);
   li.append(article);
   return li;
 }
 
-export function afficherCatalogue(liste, produits) {
-  liste.replaceChildren(...produits.map(creerCarte)); // vider, puis une carte par produit
-}
+export const afficherCatalogue = (liste, items) => {
+  if (!liste) return;
+  liste.replaceChildren(...items.map((produit) => creerCarte(produit)));
+};
 
-// Délégation : un seul écouteur pour tous les boutons « Ajouter au panier » d'une liste, même recréés.
-export function brancherAjout(liste) {
-  liste.addEventListener('click', (event) => {
-    const bouton = event.target.closest('button[data-id]');
-    const produit = bouton && trouverProduit(bouton.dataset.id);
-    if (!produit || bouton.disabled) return;
-    ajouter(produit.id);
-    mettreAJourIcone();
-    annoncer(`${produit.nom} ajouté au panier.`);
-  });
-}

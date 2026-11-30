@@ -1,22 +1,28 @@
 export function initialiserCarrousel() {
   const zone = document.querySelector('#une-defile');
   if (!zone) return;
+  const slides = [...zone.querySelectorAll('.slide')];
+  const pastilles = [...document.querySelectorAll('.pastilles a')];
+  const reduireMouvement = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const defiler = (sens) => {
-    const doux = !matchMedia('(prefers-reduced-motion: reduce)').matches;
-    zone.scrollBy({ left: sens * zone.clientWidth, behavior: doux ? 'smooth' : 'auto' }); // une largeur = une slide
+    const rtl = getComputedStyle(zone).direction === 'rtl';
+    zone.scrollBy({
+    left: sens * (rtl ? -1 : 1) * zone.clientWidth,
+    behavior: reduireMouvement ? 'auto' : 'smooth',
+    });
   };
   document.querySelector('.precedent')?.addEventListener('click', () => defiler(-1));
   document.querySelector('.suivant')?.addEventListener('click', () => defiler(1));
-
-  const pastilles = [...document.querySelectorAll('.pastilles a')];
+  if (!('IntersectionObserver' in window)) return;
   const observateur = new IntersectionObserver((entrees) => {
     entrees.forEach((entree) => {
       if (!entree.isIntersecting) return;
-      pastilles.forEach((a) => {
-        if (a.hash === `#${entree.target.id}`) a.setAttribute('aria-current', 'true');
-        else a.removeAttribute('aria-current');
+      pastilles.forEach((lien) => {
+        if (lien.hash === `#${entree.target.id}`) lien.setAttribute('aria-current', 'true');
+        else lien.removeAttribute('aria-current');
       });
     });
-  }, { root: zone, threshold: 0.6 }); // slide visible à 60 %
-  [...zone.children].forEach((slide) => observateur.observe(slide));
+  }, { root: zone, threshold: 0.6 });
+  slides.forEach((slide) => observateur.observe(slide));
 }
+

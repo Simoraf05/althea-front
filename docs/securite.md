@@ -1,44 +1,23 @@
-# Sécurité du front · Althea Systems
+# Protections · Althea Systems
 
-| Protection | Où | Contre quoi |
-|---|---|---|
-| CSP `default-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'` | `<head>` de chaque page | scripts, styles ou images venus d’ailleurs ; code écrit dans le HTML ; changement de l’adresse de base ; envoi d’un formulaire vers un autre site |
-| `<meta name="referrer" content="strict-origin-when-cross-origin">` | `<head>` de chaque page | fuite de l’adresse complète vers les autres sites |
-| Aucun `style=""` ni script écrit dans le HTML (le seul JavaScript est `js/theme.js`, un fichier du site) | toutes les pages | contournement de la CSP (un langage par fichier) |
-| `method="post"`, `type="password"`, `autocomplete` adapté | `connexion.html`, `inscription.html` | mot de passe visible dans l’adresse, l’historique ou à l’écran ; blocage des gestionnaires de mots de passe |
-| `method="get"` | recherche (en-tête et page Recherche) | rien de secret : l’adresse peut être partagée |
-| `target="_blank"` avec `rel="noopener noreferrer"` et texte caché « (nouvel onglet) » | lien Instagram du pied de page | prise de contrôle de l’onglet Althea par la page ouverte |
-| Liens externes en `https://` | pied de page | lecture ou modification de la page sur le réseau |
-| `.gitignore` (`.env`, `*.key`, `.DS_Store`, `Thumbs.db`, `.vscode/`, `node_modules/`) | racine du dépôt | envoi de secrets ou de fichiers propres à un ordinateur |
+| Où | Protection | Contre quoi | Limite |
+|---|---|---|---|
+| Toutes les pages | CSP `default-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'` | Ressources externes non prévues, plugins, détournement de base et soumission vers un tiers | En production, envoyer aussi la CSP dans un en-tête HTTP. |
+| Toutes les pages | `strict-origin-when-cross-origin` | Réduit les informations de provenance transmises aux autres sites | Ne remplace pas une politique serveur. |
+| Recherche | `method="get"` | Permet de partager des filtres non secrets | Ne jamais y envoyer de mot de passe. |
+| Connexion et inscription | `method="post"`, validation accessible en JavaScript, simulation de délai et message générique | Confort de saisie sans divulguer quel identifiant échoue | Il s’agit d’une maquette : seul un serveur peut authentifier et protéger les données. |
+| Liens externes | HTTPS, `noopener noreferrer`, annonce du nouvel onglet | Protège le transport et l’onglet d’origine | Vérifier les URL avant publication. |
+| Dépôt | `.gitignore` | Évite d’ajouter secrets et fichiers locaux | Vérifier qu’aucun secret n’a déjà été suivi par Git. |
 
-## Limites
+## XSS (injection de HTML ou de script)
 
-- Une balise `meta` ne fait pas tout : en production, le serveur enverra la CSP dans un en-tête HTTP.
-- Les contrôles HTML (`required`, `minlength`, `maxlength`) peuvent être retirés avec l’inspecteur : le serveur devra tout revérifier.
-- `js/theme.js` garde seulement « light » ou « dark » dans le `localStorage` du navigateur : aucune donnée personnelle.
-- Après l’envoi d’un formulaire, l’erreur « Cannot POST » est normale tant qu’il n’y a pas de serveur.
+Un nom de produit, une recherche dans l’URL ou un avis sont des données non fiables. Les interpréter avec `innerHTML` pourrait exécuter du code dans la page et agir au nom du visiteur.
 
-## XSS : une donnée s’écrit comme du texte (jour 3)
+Les modules créent les éléments avec `document.createElement`, puis affectent chaque valeur avec `textContent`. Ils n’utilisent pas `innerHTML` pour afficher des données. La CSP `default-src 'self'` bloque aussi l’exécution de scripts inline.
 
-**Le risque.** Un nom de produit, un avis ou un mot de recherche peut contenir du code (`<img src=x onerror=alert(1)>`). Avec `innerHTML`, le navigateur le lit comme du HTML et l’exécute : sur un vrai site, ce code pourrait voler la session d’un client.
+Le catalogue conserve volontairement le nom de test `Gants nitrile <img src="x" onerror="alert(1)">`. Le fichier `public/data/avis.json` contient également un texte d’avis piégé et une note invalide. Ces valeurs doivent rester visibles comme du texte ; l’avis noté 50 est écarté. Les produits chargés depuis `public/data/produits.json` sont contrôlés avec une liste blanche et les cartes utilisent `textContent`. Les scénarios interactifs sont listés dans `docs/tests-js.md`.
 
-**La règle (OWASP).** Une donnée s’écrit toujours avec `textContent` (ou `createElement` + `textContent`), jamais avec `innerHTML`. La fonction `el()` de `js/outils.js` est le seul endroit qui crée des éléments avec du texte.
+## Stockage navigateur
 
-**Les tests permanents.**
+Le panier utilise `althea-panier-v1`. Les préférences de langue et de thème sont réunies dans `althea-langue`. Aucun nom, e-mail, mot de passe ou renseignement de paiement n’est enregistré. Le formulaire de connexion simule uniquement un délai et une réponse d’échec générique.
 
-| Piège | Où | Résultat attendu |
-|---|---|---|
-| Produit « Gants nitrile `<img … onerror=…>` » | `js/produits.js` | le nom s’affiche en entier, en texte, sans alerte |
-| Avis dont l’auteur et le texte contiennent du HTML | `data/avis.json` | affiché en texte, sans gras ni alerte |
-| Avis avec une note de 50 | `data/avis.json` | ignoré (note entière de 1 à 5 seulement) |
-| `recherche.html?q=<img src=x onerror=alert(1)>` | adresse | le mot piégé s’affiche en texte (XSS réfléchi évité) |
-
-Si quelqu’un remet `innerHTML` un jour, une alerte s’ouvre : le test le montre tout de suite.
-
-## Les valeurs qu’on ne croit jamais sur parole (jour 3)
-
-- **Adresse** : le tri est vérifié par une liste blanche (`lireTri`, `Object.hasOwn`) ; l’identifiant de la fiche produit (`?id=`) doit exister dans `js/produits.js`, sinon on affiche le produit par défaut ; les prix par `Number.isFinite` (`lireNombre`).
-- **Quantité de la fiche** : revérifiée en JavaScript (entier de 1 à 10), même si `min` et `max` sont retirés dans l’inspecteur.
-- **`localStorage`** : relu avec `try / catch` ; seules les lignes dont le produit existe et dont la quantité est un entier de 1 à 99 sont gardées. On n’y range que l’id et la quantité : jamais de prix, de mot de passe ni de donnée personnelle (le prix vient toujours de `js/produits.js`).
-- **Pas de code dans le HTML** : aucun `onclick=`, aucun `style="` ; tout passe par `addEventListener`. La CSP refuse le reste.
-- **Aucun secret** dans le dépôt (`.gitignore`).

@@ -1,21 +1,31 @@
-/* Le tri du cahier des charges : prioritaires en tête, épuisés à la fin. */
-const rang = ({ stock, prioritaire }) => {
-  if (stock === 0) return 2; // l'épuisé d'abord : un prioritaire épuisé va quand même à la fin
-  if (prioritaire) return 0;
-  return 1;
+export const TRIS = ['pertinence', 'prix', 'nouveaute', 'disponibilite'];
+export const ORDRES = ['asc', 'desc'];
+const ALIASES = { recommande: 'pertinence', 'prix-croissant': 'prix', 'prix-decroissant': 'prix', 'prix-asc': 'prix', 'prix-desc': 'prix' };
+
+export const lireTri = (valeur) => {
+  const choix = ALIASES[valeur] || valeur;
+  return TRIS.includes(choix) ? choix : 'pertinence';
+};
+export const lireOrdre = (valeur, tri = 'pertinence') => {
+  if (ORDRES.includes(valeur)) return valeur;
+  if (['prix-desc', 'prix-decroissant'].includes(valeur) || ['prix-desc', 'prix-decroissant'].includes(tri)) return 'desc';
+  return 'asc';
 };
 
-export const trierCatalogue = (liste) => [...liste].sort((a, b) => rang(a) - rang(b));
+export const trierCatalogue = (liste) => [...liste].sort((a, b) => {
+  const rang = (p) => p.stock <= 0 ? 2 : p.prioritaire ? 0 : 1;
+  return rang(a) - rang(b);
+});
 
-const epuisesALaFin = (comparer) => (liste) =>
-  [...liste].sort((a, b) => (a.stock === 0) - (b.stock === 0) || comparer(a, b));
-
-export const TRIS = {
-  recommande: trierCatalogue,
-  'prix-croissant': epuisesALaFin((a, b) => a.prix - b.prix),
-  'prix-decroissant': epuisesALaFin((a, b) => b.prix - a.prix),
+const COMPARER = {
+  prix: (a, b) => a.prix - b.prix,
+  nouveaute: (a, b) => String(a.dateAjout || '').localeCompare(String(b.dateAjout || '')),
+  disponibilite: (a, b) => Number(b.stock > 0) - Number(a.stock > 0),
 };
 
-// Liste blanche : une valeur inconnue (tapée dans l'adresse) devient « recommande ».
-export const lireTri = (valeur) => (Object.hasOwn(TRIS, valeur) ? valeur : 'recommande');
-export const trierPar = (liste, choix) => TRIS[lireTri(choix)](liste);
+export function trierPar(liste, choix = 'pertinence', ordre = 'asc') {
+  const tri = lireTri(choix);
+  if (tri === 'pertinence') return trierCatalogue(liste);
+  const sens = lireOrdre(ordre, tri) === 'desc' ? -1 : 1;
+  return [...liste].sort((a, b) => sens * COMPARER[tri](a, b));
+}

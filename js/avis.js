@@ -1,37 +1,47 @@
-import { el } from './outils.js';
+import { t } from './langue.js';
 
-const noteValide = (n) => Number.isInteger(n) && n >= 1 && n <= 5;
+const element = (nom, classe, texte) => {
+  const noeud = document.createElement(nom);
+  if (classe) noeud.className = classe;
+  if (texte !== undefined) noeud.textContent = texte;
+  return noeud;
+};
 
-function creerAvis({ auteur, note, texte }) {
-  const etoiles = el('span', 'etoiles', '★'.repeat(note) + '☆'.repeat(5 - note));
-  etoiles.setAttribute('aria-hidden', 'true'); // un dessin : le lecteur d'écran lit « 4 sur 5 »
-  const li = el('li');
-  const ligne = el('p');
-  ligne.append(el('strong', '', auteur), etoiles, el('span', 'visually-hidden', `${note} sur 5`));
-  li.append(ligne, el('p', '', texte)); // tout en textContent : un avis est écrit par un client
-  return li;
+export function creerCarteAvis({ auteur, note, texte }) {
+  const ligne = element('li', 'avis-carte');
+  const nom = element('strong', 'avis-auteur', t(auteur));
+  const etoiles = element('span', 'avis-etoiles', '★'.repeat(note));
+  etoiles.setAttribute('aria-hidden', 'true');
+  const noteAccess = element('span', 'visually-hidden', t('Note {n} sur 5', { n: note }));
+  const contenu = element('p', 'avis-texte', t(texte));
+  ligne.append(nom, etoiles, noteAccess, contenu);
+  return ligne;
 }
 
 export async function chargerAvis() {
   const fiche = document.querySelector('.fiche');
-  const etat = document.querySelector('#etat-avis');
   const liste = document.querySelector('#liste-avis');
-  if (!fiche || !etat || !liste) return;
+  const etat = document.querySelector('#etat-avis');
+  if (!fiche || !liste || !etat) return;
   try {
     const reponse = await fetch('data/avis.json');
-    if (!reponse.ok) throw new Error(`HTTP ${reponse.status}`); // fichier absent (404)
-    const tous = await reponse.json();
-    const miens = tous.filter((a) => a && a.produit === fiche.dataset.id && noteValide(a.note)
-      && typeof a.auteur === 'string' && typeof a.texte === 'string');
-    liste.replaceChildren(...miens.map(creerAvis));
-    if (miens.length === 0) {
-      etat.textContent = 'Aucun avis pour le moment.';
-      return;
-    }
-    const moyenne = miens.reduce((somme, a) => somme + a.note, 0) / miens.length;
-    etat.textContent = `${miens.length} avis, note moyenne ${moyenne.toFixed(1).replace('.', ',')} sur 5.`;
+    if (!reponse.ok) throw new Error(`HTTP ${reponse.status}`);
+    const donnees = await reponse.json();
+    if (!Array.isArray(donnees)) throw new Error('Format JSON invalide');
+    const avis = donnees.filter((avisClient) => avisClient
+      && avisClient.produit === fiche.dataset.id
+      && Number.isInteger(avisClient.note) && avisClient.note >= 1 && avisClient.note <= 5
+      && typeof avisClient.auteur === 'string' && typeof avisClient.texte === 'string');
+    liste.replaceChildren();
+    avis.forEach((avisClient) => liste.append(creerCarteAvis(avisClient)));
+    const moyenne = avis.length ? avis.reduce((total, avisClient) => total + avisClient.note, 0) / avis.length : 0;
+    etat.textContent = avis.length
+      ? t('{n} avis · note moyenne {m} sur 5.', { n: avis.length, m: moyenne.toFixed(1).replace('.', ',') })
+      : t('Aucun avis pour le moment.');
   } catch (erreur) {
-    console.error(erreur); // pour le développeur
-    etat.textContent = 'Les avis ne sont pas disponibles pour le moment.'; // pour le client
+    console.error('Chargement des avis impossible.', erreur);
+    liste.replaceChildren();
+    etat.textContent = t('Les avis ne sont pas disponibles pour le moment.');
   }
 }
+

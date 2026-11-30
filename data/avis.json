@@ -1,10 +1,7 @@
 [
-  { "produit": "tensiometre", "auteur": "Claire M.", "note": 5, "texte": "Écran très lisible, la mesure est rapide. Je le recommande aux seniors." },
-  { "produit": "tensiometre", "auteur": "Docteur Benali", "note": 4, "texte": "Fiable et simple à utiliser en cabinet. Le brassard standard convient à la plupart des patients." },
-  { "produit": "tensiometre", "auteur": "<b>Marc</b><img src=x onerror=alert(1)>", "note": 3, "texte": "<script>alert('avis piégé')</script>Texte avec du <b>gras</b> et <i>de l’italique</i>." },
-  { "produit": "tensiometre", "auteur": "Faux avis", "note": 50, "texte": "Cet avis a une note impossible : il doit être ignoré." },
-  { "produit": "oxymetre", "auteur": "Sophie L.", "note": 5, "texte": "Précis et rapide, je l’utilise tous les jours auprès de mes patients." },
-  { "produit": "oxymetre", "auteur": "Karim T.", "note": 4, "texte": "Léger, l’écran est net. La pince est un peu serrée sur les petits doigts." },
-  { "produit": "stethoscope", "auteur": "Nadia R.", "note": 5, "texte": "Très bon son, les deux pavillons sont pratiques pour les enfants." },
-  { "produit": "thermometre", "auteur": "Paul D.", "note": 4, "texte": "La mesure est instantanée. Pratique pour les enfants qui bougent." }
+  { "produit": "tensiometre-bras", "auteur": "Dr Camille B.", "note": 5, "texte": "Mesures fiables, brassard confortable. Je l'utilise tous les jours au cabinet." },
+  { "produit": "tensiometre-bras", "auteur": "Infirmier libéral", "note": 4, "texte": "Très bien, mais l'étui pourrait être plus solide." },
+  { "produit": "tensiometre-bras", "auteur": "Pirate <img src=x onerror=alert('XSS')>", "note": 1, "texte": "<b>Avis piégé</b> : ce texte doit s'afficher tel quel, sans gras." },
+  { "produit": "tensiometre-bras", "auteur": "Note trafiquée", "note": 50, "texte": "Cet avis doit être ignoré : la note n'est pas entre 1 et 5." },
+  { "produit": "oxymetre", "auteur": "Maison de santé", "note": 5, "texte": "Lecture rapide, écran lisible." }
 ]
