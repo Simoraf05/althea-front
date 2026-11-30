@@ -10,6 +10,7 @@
   <meta name="description" content="Connectez-vous à votre compte Althea Systems.">
   <meta name="theme-color" content="#1d4ed8">
   <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <script type="module" src="js/theme.js"></script>
   <link rel="stylesheet" href="css/variables.css">
   <link rel="stylesheet" href="css/style.css">
   <script type="module" src="js/main.js"></script>
@@ -25,13 +26,13 @@
         <img src="img/logo.svg" alt="Althea Systems">
       </a>
     </p>
-  
+
     <!-- Cart and language selector -->
     <div class="panier-langues">
       <p class="panier">
         <a href="panier.html" aria-label="Panier, 0 article">Panier <span class="compteur">0</span><span class="visually-hidden compteur-texte">(0 article)</span></a>
       </p>
-  
+
       <select
         class="langues"
         id="choix-langue"
@@ -42,11 +43,14 @@
         <option value="en" lang="en">🇬🇧 English</option>
         <option value="ar" lang="ar" dir="rtl">🌐 العربية</option>
       </select>
+      <button class="theme-toggle" type="button" aria-label="Activer le thème sombre" aria-pressed="false" title="Activer le thème sombre">
+        <span class="theme-toggle-icon" aria-hidden="true">🌙</span>
+      </button>
     </div>
-  
+
     <!-- Navigation and search -->
     <div class="recherche-menu">
-  
+
       <div class="navigation-mobile">
       <button class="menu-bouton" type="button" aria-expanded="true">
         <span class="visually-hidden">Menu</span>
@@ -64,7 +68,7 @@
           </ul>
         </nav>
     </div>
-  
+
       <form
         class="recherche"
         action="recherche.html"
@@ -74,23 +78,33 @@
         <label for="recherche-entete">
           Rechercher un produit
         </label>
-  
+
         <input
           id="recherche-entete"
           name="q"
           type="search"
           placeholder="Ex. tensiomètre"
         >
-  
+
         <button type="submit">
           Rechercher
         </button>
       </form>
-  
+
     </div>
   </header>
 
-  <main id="contenu"><h1>Se connecter</h1><form class="formulaire" action="connexion.html" method="post"><p><label for="email">Adresse e-mail (obligatoire)</label><input id="email" name="email" type="email" autocomplete="email" maxlength="254" required><span class="erreur">Saisissez une adresse e-mail valide.</span></p><p><label for="mdp">Mot de passe (obligatoire)</label><input id="mdp" name="mdp" type="password" autocomplete="current-password" required><span class="erreur">Saisissez votre mot de passe.</span></p><p><a href="mailto:contact@althea.example?subject=Mot%20de%20passe%20oubli%C3%A9">Mot de passe oublié ?</a></p><button class="btn" type="submit">Se connecter</button><p>Pas encore de compte ? <a href="inscription.html">Créer un compte</a></p></form></main>
+  <main id="contenu">
+    <h1>Se connecter</h1>
+    <form class="formulaire" action="connexion.html" method="post">
+      <div class="resume-erreurs" tabindex="-1" hidden></div>
+      <p><label for="email">Adresse e-mail (obligatoire)</label><input id="email" name="email" type="email" autocomplete="email" maxlength="254" aria-describedby="erreur-email" required><span id="erreur-email" class="erreur" data-erreur="email"></span></p>
+      <p><label for="mdp">Mot de passe (obligatoire)</label><input id="mdp" name="mdp" type="password" autocomplete="current-password" aria-describedby="erreur-mdp" required><span id="erreur-mdp" class="erreur" data-erreur="mdp"></span></p>
+      <p><a href="mailto:contact@althea.example?subject=Mot%20de%20passe%20oubli%C3%A9">Mot de passe oublié ?</a></p>
+      <button class="btn" type="submit">Se connecter</button>
+      <p>Pas encore de compte ? <a href="inscription.html">Créer un compte</a></p>
+    </form>
+  </main>
 
   <footer class="pied">
     <nav aria-label="Informations légales"><ul class="liste-reset"><li id="conditions"><a href="#conditions">Conditions générales</a></li><li id="mentions"><a href="#mentions">Mentions légales</a></li></ul></nav>

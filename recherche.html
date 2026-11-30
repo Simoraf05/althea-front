@@ -10,6 +10,7 @@
   <meta name="description" content="Recherchez et filtrez les produits Althea Systems.">
   <meta name="theme-color" content="#1d4ed8">
   <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <script type="module" src="js/theme.js"></script>
   <link rel="stylesheet" href="css/variables.css">
   <link rel="stylesheet" href="css/style.css">
   <script type="module" src="js/main.js"></script>
@@ -25,13 +26,13 @@
         <img src="img/logo.svg" alt="Althea Systems">
       </a>
     </p>
-  
+
     <!-- Cart and language selector -->
     <div class="panier-langues">
       <p class="panier">
         <a href="panier.html" aria-label="Panier, 0 article">Panier <span class="compteur">0</span><span class="visually-hidden compteur-texte">(0 article)</span></a>
       </p>
-  
+
       <select
         class="langues"
         id="choix-langue"
@@ -42,11 +43,14 @@
         <option value="en" lang="en">🇬🇧 English</option>
         <option value="ar" lang="ar" dir="rtl">🌐 العربية</option>
       </select>
+      <button class="theme-toggle" type="button" aria-label="Activer le thème sombre" aria-pressed="false" title="Activer le thème sombre">
+        <span class="theme-toggle-icon" aria-hidden="true">🌙</span>
+      </button>
     </div>
-  
+
     <!-- Navigation and search -->
     <div class="recherche-menu">
-  
+
       <div class="navigation-mobile">
       <button class="menu-bouton" type="button" aria-expanded="true">
         <span class="visually-hidden">Menu</span>
@@ -64,7 +68,7 @@
           </ul>
         </nav>
     </div>
-  
+
       <form
         class="recherche"
         action="recherche.html"
@@ -74,27 +78,27 @@
         <label for="recherche-entete">
           Rechercher un produit
         </label>
-  
+
         <input
           id="recherche-entete"
           name="q"
           type="search"
           placeholder="Ex. tensiomètre"
         >
-  
+
         <button type="submit">
           Rechercher
         </button>
       </form>
-  
+
     </div>
   </header>
 
   <main id="contenu"><h1>Rechercher un produit</h1><div class="recherche-avancee"><form class="facettes" action="recherche.html" method="get">
-<p><label for="f-nom">Nom</label><input id="f-nom" name="nom" type="search"></p><p><label for="f-description">Description</label><input id="f-description" name="description" type="search"></p><p><label for="f-caracteristique">Caractéristique</label><input id="f-caracteristique" name="caracteristique" type="search"></p>
+<p><label for="f-nom">Titre du produit</label><input id="f-nom" name="nom" type="search"></p><p><label for="f-description">Description</label><input id="f-description" name="description" type="search"></p><p><label for="f-caracteristique">Caractéristique</label><input id="f-caracteristique" name="caracteristique" type="search"></p>
 <fieldset><legend>Prix en euros</legend><p><label for="f-min">Minimum</label><input id="f-min" name="prixMin" type="number" min="0"></p><p><label for="f-max">Maximum</label><input id="f-max" name="prixMax" type="number" min="0"></p></fieldset>
 <fieldset><legend>Catégories</legend><p><input id="c-diagnostic" name="categorie[]" value="diagnostic" type="checkbox"><label for="c-diagnostic">Diagnostic</label></p><p><input id="c-soins" name="categorie[]" value="soins" type="checkbox"><label for="c-soins">Soins</label></p><p><input id="c-mobilier" name="categorie[]" value="mobilier" type="checkbox"><label for="c-mobilier">Mobilier</label></p><p><input id="c-consommables" name="categorie[]" value="consommables" type="checkbox"><label for="c-consommables">Consommables</label></p></fieldset>
-<p><input id="disponibles" name="disponibles" value="oui" type="checkbox"><label for="disponibles">Disponibles seulement</label></p><p><label for="f-tri">Trier par</label><select id="f-tri" name="tri"><option value="prix-asc">Prix croissant</option><option value="prix-desc">Prix décroissant</option><option value="nouveaute">Nouveauté</option><option value="disponibilite">Disponibilité</option></select></p><button class="btn" type="submit">Appliquer les filtres</button></form>
+<p><input id="disponibles" name="disponibles" value="oui" type="checkbox"><label for="disponibles">Disponibles seulement</label></p><p><label for="f-tri">Trier par</label><select id="f-tri" name="tri"><option value="pertinence">Pertinence</option><option value="prix">Prix</option><option value="nouveaute">Nouveauté</option><option value="disponibilite">Disponibilité</option></select></p><p><label for="f-ordre">Ordre</label><select id="f-ordre" name="ordre"><option value="asc">Croissant</option><option value="desc">Décroissant</option></select></p><button class="btn" type="submit">Appliquer les filtres</button></form>
 <section class="resultats" aria-labelledby="titre-resultats"><h2 id="titre-resultats" aria-live="polite">Résultats</h2><p id="aucun-resultat" hidden>Aucun produit ne correspond à ces critères.</p><ul id="resultats-produits" class="produits liste-reset"><!-- résultats générés par js/recherche.js --></ul><nav class="pagination" aria-label="Pagination" hidden></nav></section></div></main>
 
   <footer class="pied">

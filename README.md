@@ -1,51 +1,46 @@
-# Althea Systems · site vitrine front-end
+# Althea Systems · interface e-commerce
 
-Projet pédagogique HTML, CSS et JavaScript ES6 pour une boutique de matériel médical. Le site comprend l’accueil, un catalogue, une fiche produit, la recherche, le panier, la connexion et l’inscription.
+Site front-end multi-pages pour une boutique de matériel médical : accueil, catalogue, fiche produit, recherche, panier, inscription et connexion. Le projet utilise HTML, CSS, JavaScript ES modules et Vite. Aucun compte réel ni serveur de paiement n’est relié à cette maquette.
 
-## Arborescence
+## Prérequis
 
-```text
-index.html, categorie.html, produit.html, recherche.html, panier.html
-connexion.html, inscription.html
-css/variables.css, css/style.css
-js/produits.js, js/tri.js, js/outils.js, js/catalogue.js, js/recherche.js
-js/panier.js, js/icone-panier.js, js/vue-panier.js, js/fiche.js, js/avis.js
-js/menu.js, js/carrousel.js, js/tests.js, js/main.js
-data/avis.json
-img/ (logo, icônes, catégories, produits et images adaptatives)
-docs/ (analyse, audit, sécurité, responsive et tests JavaScript)
+- Git
+- Node.js 20.19 ou plus récent et npm
+
+## Installer et lancer
+
+```sh
+git clone <url-du-depot>
+cd althea-front
+npm install
+npm run dev
 ```
 
-## Démarrer
+Ouvrez l’adresse locale donnée par Vite. `npm run dev` sert les sept pages, les données et les trois langues. N’ouvrez pas les pages avec `file://` : les modules et les fichiers JSON ont besoin d’un serveur HTTP.
 
-Ouvrir le dossier dans VS Code puis lancer `index.html` avec Live Server. Les modules JavaScript et `fetch` nécessitent un serveur local ; l’ouverture directe par `file://` ne suffit pas. Pour lancer les tests des fonctions, ouvrir `categorie.html?tests`.
+## Vérifier et construire
 
-Les formulaires de connexion et d’inscription restent des maquettes front-end : aucun serveur de compte n’est fourni.
+```sh
+# Suite de vérification de développement :
+# ouvrir /categorie.html?tests dans le navigateur de npm run dev
+npm run build
+npm run preview
+```
 
-## JavaScript (Jour 3)
+Les tests ne sont chargés qu’en mode développement. `npm run build` crée le site public dans `dist/`; `npm run preview` permet de vérifier cette version. `dist/` et `node_modules/` sont ignorés par Git.
 
-- `js/produits.js` contient les données du catalogue et `trouverProduit(id)`.
-- `js/tri.js` trie une copie : produits prioritaires en premier, autres ensuite, épuisés toujours à la fin. Les tris par prix conservent cette règle.
-- `js/outils.js` formate les prix en euros.
-- `js/catalogue.js` crée les cartes et écrit les données avec `textContent`.
-- `js/recherche.js` normalise les accents et applique les critères issus de l’URL.
-- `js/panier.js` gère l’état, le total, le stockage validé et le rechargement entre onglets.
-- `js/icone-panier.js` met à jour le nombre annoncé et le point du panier.
-- `js/vue-panier.js` dessine les lignes, les sous-totaux et le total.
-- `js/fiche.js` vérifie les quantités et bloque les achats indisponibles.
-- `js/avis.js` charge les avis JSON, contrôle les notes et les affiche sans interpréter leur texte.
-- `js/menu.js` gère le menu au clavier, son état ARIA et la touche Échap.
-- `js/carrousel.js` commande les slides et synchronise les pastilles avec leur visibilité.
-- `js/tests.js` lance les dix tests accessibles via `categorie.html?tests`.
-- `js/main.js` initialise les fonctions partagées et les éléments présents sur la page.
+## Données, sécurité et langues
 
-La règle XSS du projet : toute donnée variable est affichée comme du texte avec `textContent`, jamais comme du HTML avec `innerHTML`. Les saisies et les données relues dans `localStorage` sont vérifiées en JavaScript.
+- `public/data/produits.json` est chargé avec `fetch`; les champs sont vérifiés avant utilisation.
+- `public/data/avis.json` contient les avis de démonstration.
+- `public/i18n/` contient les dictionnaires français, anglais et arabe. La sélection est conservée dans `althea-langue`; l’arabe active le sens RTL.
+- Le stockage local ne contient que le panier et les préférences de langue/thème. Il ne contient aucun mot de passe, e-mail ou moyen de paiement.
+- Les contenus externes sont rendus comme du texte. La validation du navigateur améliore l’expérience mais ne remplace pas un serveur.
 
-## Couleurs et responsive
+## Documentation du TP
 
-Les couleurs sont définies dans `css/variables.css`. La palette reste claire conformément à la demande du projet. Les mises en page s’adaptent aux écrans mobiles et larges ; le menu mobile se ferme avec Échap et rend le focus à son bouton.
-
-## Vérification
-
-Les tests JavaScript sont documentés dans `docs/tests-js.md`. Les contrôles interactifs en navigateur restent à réaliser : parcours clavier à 360 px, carrousel, achats, validation des quantités, rechargement et synchronisation du panier, avis, recherche et console CSP. Aucune mesure Lighthouse ni capture du Jour 3 n’a été produite dans cette session.
-
+- Revue des formulaires : `docs/intersession.md`
+- Démonstration et grille d’évaluation à compléter à deux : `docs/demo.md`
+- Tests : `docs/tests-js.md`
+- Sécurité : `docs/securite.md`
+- Responsive et RTL : `docs/responsive.md`

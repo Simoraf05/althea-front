@@ -25,7 +25,8 @@ function charger() {
   }
 }
 
-export const panier = charger();
+// Le panier est chargé par initialiserPanier(), après le catalogue JSON.
+export const panier = [];
 
 export function ajouter(id) {
   const produit = trouverProduit(id);
@@ -73,5 +74,9 @@ export const calculerTotal = () => panier.reduce((somme, { id, quantite }) => {
 
 export function recharger() {
   panier.splice(0, panier.length, ...charger());
+}
+
+export function initialiserPanier() {
+  recharger();
 }
 
