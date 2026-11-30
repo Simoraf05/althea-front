@@ -248,5 +248,6 @@
   "Note {n} sur 5": "{n} out of 5",
   "nombre-produits.one": "{n} product",
   "nombre-produits.other": "{n} products",
-  "© 2026 Althea Systems": "© 2026 Althea Systems"
+  "© 2026 Althea Systems": "© 2026 Althea Systems",
+  "inscription-ok": "Account created (demo): no data was sent or stored."
 }

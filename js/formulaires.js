@@ -51,35 +51,57 @@ function initialiserRegles(champ) {
   mettreAJour();
 }
 
+// Maquette : aucun serveur n'existe, on imite seulement son délai de réponse.
+const simulerServeur = (ok) => new Promise((resolve) => window.setTimeout(() => resolve({ ok }), 600));
+
+function creerMessage(form, id, classe) {
+  const bouton = form.querySelector('[type="submit"]');
+  let message = form.querySelector(`#${id}`);
+  if (!message) {
+    message = document.createElement('p');
+    message.id = id;
+    message.className = classe;
+    message.setAttribute('role', 'status');
+    message.setAttribute('aria-live', 'polite');
+    message.hidden = true;
+    bouton.before(message);
+  }
+  return message;
+}
+
 export function initialiserInscription() {
   const form = document.querySelector('form.formulaire[action*="inscription"]');
   if (!form) return;
   form.noValidate = true;
   const mdp = form.elements.namedItem('mdp');
+  const bouton = form.querySelector('[type="submit"]');
+  const message = creerMessage(form, 'message-inscription', 'message-succes');
   initialiserRegles(mdp);
-  form.addEventListener('submit', (event) => {
+  form.addEventListener('submit', async (event) => {
     event.preventDefault();
-    afficherErreurs(form, verifierInscription({ ...lire(form), cgu: form.elements.namedItem('cgu').checked }));
+    message.textContent = '';
+    message.hidden = true;
+    if (!afficherErreurs(form, verifierInscription({ ...lire(form), cgu: form.elements.namedItem('cgu').checked }))) return;
+    bouton.disabled = true;
+    bouton.setAttribute('aria-busy', 'true');
+    message.hidden = false;
+    message.textContent = t('message-attente');
+    await simulerServeur(true);
+    // Rien n'est enregistré dans le navigateur : on vide le formulaire et on confirme.
+    form.reset();
+    mdp.dispatchEvent(new Event('input'));
+    message.textContent = t('inscription-ok');
+    bouton.disabled = false;
+    bouton.removeAttribute('aria-busy');
   });
 }
-
-const simulerServeur = () => new Promise((resolve) => window.setTimeout(() => resolve({ ok: false }), 600));
 
 export function initialiserConnexion() {
   const form = document.querySelector('form.formulaire[action*="connexion"]');
   if (!form) return;
   form.noValidate = true;
   const bouton = form.querySelector('[type="submit"]');
-  let message = form.querySelector('#message-connexion');
-  if (!message) {
-    message = document.createElement('p');
-    message.id = 'message-connexion';
-    message.className = 'alerte-site';
-    message.setAttribute('role', 'status');
-    message.setAttribute('aria-live', 'polite');
-    message.hidden = true;
-    bouton.before(message);
-  }
+  const message = creerMessage(form, 'message-connexion', 'alerte-site');
   form.addEventListener('submit', async (event) => {
     event.preventDefault();
     message.textContent = '';
@@ -89,7 +111,7 @@ export function initialiserConnexion() {
     bouton.setAttribute('aria-busy', 'true');
     message.hidden = false;
     message.textContent = t('message-attente');
-    await simulerServeur();
+    await simulerServeur(false);
     message.textContent = t('E-mail ou mot de passe incorrect.');
     form.elements.namedItem('mdp').value = '';
     bouton.disabled = false;

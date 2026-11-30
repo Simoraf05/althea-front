@@ -1177,6 +1177,14 @@ main > h1 + section {
   border-radius: var(--rayon);
 }
 
+.message-succes {
+  padding: 1rem;
+  color: var(--couleur-primaire-fonce);
+  background: var(--couleur-primaire-pale);
+  border: 1px solid currentColor;
+  border-radius: var(--rayon);
+}
+
 .resume-erreurs:focus {
   outline: var(--focus-epaisseur) solid var(--couleur-primaire);
   outline-offset: 3px;
