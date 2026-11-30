@@ -20,6 +20,7 @@ initialiserConnexion();
 const fin = montrerChargement();
 let donneesPretes = false;
 try {
+  // Le panier et les cartes ont besoin du catalogue avant de démarrer.
   await chargerProduits();
   chargerPanier();
   donneesPretes = true;

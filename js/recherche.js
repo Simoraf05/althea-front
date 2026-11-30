@@ -29,6 +29,7 @@ export const lireCriteres = (params) => ({
   tri: ['pertinence', 'prix', 'nouveaute', 'disponibilite'].includes(params.get('tri')) ? params.get('tri') : 'pertinence',
   ordre: params.get('ordre') === 'desc' ? 'desc' : 'asc',
 });
+// On compte les lettres à changer, ajouter ou retirer pour corriger une faute.
 export function distance(a, b) {
   let avant = Array.from({ length: b.length + 1 }, (_, i) => i);
   for (let i = 1; i <= a.length; i++) {
@@ -42,6 +43,7 @@ export function distance(a, b) {
   return avant[b.length];
 }
 
+// Ordre : exact, une lettre de différence, début du mot, puis contenu.
 export function correspondance(texte, recherche) {
   const q = normaliser(recherche);
   if (!q) return 4;

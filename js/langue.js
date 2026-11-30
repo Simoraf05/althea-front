@@ -2,6 +2,7 @@ const LANGUES = { fr: 'ltr', en: 'ltr', ar: 'rtl' };
 let langue = 'fr';
 let dictionnaire = {};
 
+// Priorité : adresse, choix enregistré, navigateur, puis français.
 export function choisirLangue(params = new URLSearchParams(location.search), stockage, navigateur = navigator.language) {
   if (params.has('lang')) return Object.hasOwn(LANGUES, params.get('lang')) ? params.get('lang') : 'fr';
   if (Object.hasOwn(LANGUES, stockage)) return stockage;

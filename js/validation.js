@@ -5,6 +5,7 @@ export const verifierNom = (valeur = '') =>
 export const verifierEmail = (valeur = '') =>
   /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(valeur.trim()) ? null : 'erreur-email';
 
+// Ces règles servent à vérifier le mot de passe et à afficher les cinq indications.
 export const REGLES_MDP = [
   { cle: 'regle-longueur', test: (m) => m.length >= 8 },
   { cle: 'regle-majuscule', test: (m) => /\p{Lu}/u.test(m) },

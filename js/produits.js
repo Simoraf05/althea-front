@@ -20,6 +20,7 @@ export function produitValide(p) {
     && Number.isInteger(p.stock) && p.stock >= 0;
 }
 
+// On lit le JSON, puis on garde seulement les produits valides.
 export async function chargerProduits() {
   let reponse;
   try { reponse = await fetch('data/produits.json'); }

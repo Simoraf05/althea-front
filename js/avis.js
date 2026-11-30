@@ -20,6 +20,7 @@ export async function chargerAvis() {
       && Number.isInteger(avis.note) && avis.note >= 1 && avis.note <= 5
       && typeof avis.auteur === 'string' && typeof avis.texte === 'string');
     liste.replaceChildren();
+    // Les noms et les avis restent du texte, même avec des balises HTML.
     avis.forEach(({ auteur, note, texte }) => {
       const ligne = document.createElement('li');
       const nom = document.createElement('strong');
